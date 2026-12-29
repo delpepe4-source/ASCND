@@ -1,1 +1,267 @@
 
+/* =========================================================
+   ASCND — FITNESS PAGE
+   ========================================================= */
+
+.fitness-page {
+  width: 100%;
+  padding-bottom: 30px;
+}
+
+/* PAGE TITLE */
+
+.fitness-title {
+  margin: 23px 0 0;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+/* SECTION HEADINGS */
+
+.fitness-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.fitness-section-heading h2 {
+  margin: 0;
+  color: var(--ascend-text-primary);
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  text-shadow: var(--ascend-glow);
+}
+
+/* PROGRESS OVERVIEW */
+
+.fitness-progress-section {
+  margin-top: 34px;
+}
+
+.fitness-gauge-wrap {
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.fitness-gauge {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.fitness-gauge-track {
+  fill: none;
+  stroke: rgba(250, 249, 246, 0.10);
+  stroke-width: 2.5;
+}
+
+.fitness-gauge-fill {
+  fill: none;
+  stroke: var(--ascend-white);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 3px rgba(250, 249, 246, 0.25));
+}
+
+.fitness-gauge-value {
+  font-family: var(--font-primary);
+  font-size: 21px;
+  font-weight: 600;
+  fill: var(--ascend-white);
+}
+
+.fitness-gauge-caption {
+  font-family: var(--font-primary);
+  font-size: 7px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  fill: rgba(250, 249, 246, 0.48);
+}
+
+.fitness-gauge-description {
+  margin: -5px 0 0;
+  color: rgba(250, 249, 246, 0.48);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+/* FITNESS METRICS */
+
+.fitness-metrics-section {
+  margin-top: 22px;
+}
+
+.fitness-strength-progress {
+  width: 100%;
+  max-width: 290px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.fitness-strength-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.fitness-strength-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px;
+}
+
+.fitness-strength-label {
+  color: rgba(250, 249, 246, 0.9);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.fitness-strength-value {
+  color: rgba(250, 249, 246, 0.48);
+  font-size: 10px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.fitness-strength-track {
+  width: 100%;
+  height: 5px;
+  overflow: hidden;
+  background: rgba(250, 249, 246, 0.12);
+  border-radius: 10px;
+}
+
+.fitness-strength-fill {
+  height: 100%;
+  background: var(--ascend-white);
+  border-radius: 10px;
+}
+
+/* THIS WEEK */
+
+.fitness-week-section {
+  margin-top: 38px;
+}
+
+.fitness-graph-wrap {
+  width: 100%;
+  margin-top: 9px;
+}
+
+.fitness-graph {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.fitness-graph-grid {
+  stroke: rgba(250, 249, 246, 0.09);
+  stroke-width: 0.7;
+  stroke-dasharray: 2 4;
+}
+
+.fitness-graph-line {
+  fill: none;
+  stroke: var(--ascend-white);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fitness-graph-point {
+  fill: var(--ascend-white);
+}
+
+.fitness-graph-labels {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 1px 0;
+  color: rgba(250, 249, 246, 0.38);
+  font-size: 10px;
+}
+
+/* ACTIVITY HISTORY */
+
+.fitness-history-section {
+  margin-top: 37px;
+}
+
+.fitness-history-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  margin-top: 17px;
+  padding: 0 5px;
+}
+
+.fitness-history-column {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+}
+
+.fitness-activity-bar-track {
+  position: relative;
+  width: 12px;
+  height: 120px;
+  flex: 0 0 120px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(250, 249, 246, 0.11);
+}
+
+.fitness-activity-bar-fill {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  background: var(--ascend-white);
+}
+
+.fitness-history-label {
+  color: rgba(250, 249, 246, 0.38);
+  font-size: 10px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 360px) {
+  .fitness-page {
+    padding-bottom: 25px;
+  }
+
+  .fitness-title {
+    font-size: 29px;
+  }
+
+  .fitness-strength-progress {
+    gap: 9px;
+  }
+
+  .fitness-strength-label {
+    font-size: 9px;
+  }
+
+  .fitness-activity-bar-track {
+    width: 11px;
+  }
+}
+
