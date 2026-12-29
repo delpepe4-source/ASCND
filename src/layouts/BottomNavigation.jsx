@@ -1,1 +1,71 @@
+import React from "react";
 
+const NAV_ITEMS = [
+  {
+    label: "Home",
+    icon: (
+      <>
+        <path d="m3 10 9-7 9 7" />
+        <path d="M5 9v11h14V9" />
+        <path d="M9 20v-7h6v7" />
+      </>
+    ),
+  },
+  {
+    label: "Fitness",
+    icon: (
+      <>
+        <path d="M6 4v5M4 4v5M8 4v5M6 9v11" />
+        <path d="M16 4c-2 3-2 7 0 9h3V4" />
+        <path d="M18 13v7" />
+      </>
+    ),
+  },
+  {
+    label: "Nourish",
+    icon: (
+      <>
+        <path d="M12 3c-4 5-7 8-7 12a7 7 0 0 0 14 0c0-4-3-7-7-12Z" />
+        <path d="M9 15c.4 1.5 1.4 2.3 3 2.5" />
+      </>
+    ),
+  },
+  {
+    label: "Fortune",
+    icon: (
+      <>
+        <rect x="3" y="6" width="18" height="14" rx="2" />
+        <path d="M3 10h18M7 15h4" />
+      </>
+    ),
+  },
+  {
+    label: "Rhythm",
+    icon: (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 2" />
+      </>
+    ),
+  },
+];
+
+export default function BottomNavigation() {
+  return (
+    <nav className="bottom-nav" aria-label="Main navigation">
+      {NAV_ITEMS.map((item, index) => (
+        <div
+          className={`nav-item ${index === 0 ? "active" : ""}`}
+          key={item.label}
+          aria-current={index === 0 ? "page" : undefined}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            {item.icon}
+          </svg>
+
+          <span>{item.label}</span>
+        </div>
+      ))}
+    </nav>
+  );
+}
