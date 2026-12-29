@@ -11,11 +11,10 @@ import "./FitnessPage.css";
 export default function FitnessPage() {
   return (
     <div className="fitness-page">
-    <button className="fitness-workout-button" type="button">
+<button className="fitness-workout-button" type="button">
   <span className="fitness-workout-play">▶</span>
   <span>Start Workout</span>
 </button>
-
       <ProgressOverview />
 
       <FitnessMetrics />
