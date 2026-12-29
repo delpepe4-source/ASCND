@@ -11,7 +11,15 @@ import "./FitnessPage.css";
 export default function FitnessPage() {
   return (
     <div className="fitness-page">
-      <h1 className="fitness-title luminous-white">Start Workout</h1>
+      <button className="fitness-workout-button" type="button">
+  <span className="fitness-workout-play">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M8 5.5L19 12L8 18.5V5.5Z" />
+    </svg>
+  </span>
+
+  <span>Start Workout</span>
+</button>
 
       <ProgressOverview />
 
