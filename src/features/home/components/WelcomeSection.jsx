@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 
 function getGreeting() {
@@ -13,11 +12,25 @@ function getGreeting() {
 
 export default function WelcomeSection() {
   const [visible, setVisible] = useState(true);
+  const [rendered, setRendered] = useState(true);
   const [greeting] = useState(getGreeting);
 
-useEffect(() => {
-  setVisible(true);
-}, []);
+  useEffect(() => {
+    const fadeTimer = setTimeout(() => {
+      setVisible(false);
+    }, 4000);
+
+    const removeTimer = setTimeout(() => {
+      setRendered(false);
+    }, 4800);
+
+    return () => {
+      clearTimeout(fadeTimer);
+      clearTimeout(removeTimer);
+    };
+  }, []);
+
+  if (!rendered) return null;
 
   return (
     <section
