@@ -380,6 +380,11 @@
 /* EVENT DOT — CENTERED UNDER DATE */
 
 .calendar-event-trigger {
+  position: absolute;
+  top: 43px;
+  left: 50%;
+  transform: translateX(-50%);
+
   width: 24px;
   height: 14px;
 
@@ -387,7 +392,7 @@
   align-items: center;
   justify-content: center;
 
-  margin-top: -6px;
+  margin: 0;
   padding: 0;
 
   border: 0;
@@ -399,22 +404,21 @@
 
 .calendar-event-dot {
   display: block;
+  flex: 0 0 5px;
 
   width: 5px;
   height: 5px;
-  flex: 0 0 5px;
 
   border-radius: 50%;
+  background-color: #faf9f6;
 
-  background: #faf9f6;
-
-  box-shadow: 0 0 4px rgba(250, 249, 246, 0.35);
+  box-shadow: 0 0 4px rgba(250, 249, 246, 0.4);
 }
 
 .calendar-event-spacer {
   width: 24px;
-  height: 15px;
-  flex: 0 0 15px;
+  height: 14px;
+  flex: 0 0 14px;
 }
 
 /* EVENT TITLE */
