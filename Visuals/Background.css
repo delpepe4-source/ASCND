@@ -1,0 +1,61 @@
+
+/* ASCEND — Fogged Titanium Background */
+
+.bg {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            145deg,
+            #46515E 0%,
+            #303B47 50%,
+            #1A212A 100%
+        );
+}
+
+/* Soft, diffused titanium reflections */
+.bg::before {
+    content: "";
+    position: absolute;
+    inset: -30%;
+    z-index: -1;
+
+    filter: blur(24px);
+    opacity: 0.9;
+
+    background:
+        radial-gradient(
+            ellipse at 75% 10%,
+            rgba(204, 215, 228, 0.43),
+            transparent 42%
+        ),
+        radial-gradient(
+            ellipse at 15% 75%,
+            rgba(142, 157, 175, 0.43),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 55% 55%,
+            rgba(185, 197, 211, 0.18),
+            transparent 55%
+        );
+}
+
+/* Subtle smoked-glass shading */
+.bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(235, 241, 248, 0.12),
+            transparent 35%,
+            rgba(0, 0, 0, 0.17) 100%
+        );
+}
