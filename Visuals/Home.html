@@ -1,0 +1,1227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASCEND</title>
+
+  <!-- APPROVED TYPOGRAPHY: Typographyluminous.css -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================
+       APPROVED SOURCE: background(1).css
+       ========================================= */
+
+    :root {
+      --ascend-background: #17191C;
+    }
+
+    body {
+      background-color: var(--ascend-background);
+      color: #F5F6F8;
+      min-height: 100vh;
+      position: relative;
+      isolation: isolate;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.20'/%3E%3C/svg%3E");
+      opacity: 0.20;
+    }
+
+    #root,
+    #app,
+    .app {
+      position: relative;
+      z-index: 1;
+    }
+
+
+    /* =========================================
+       APPROVED SOURCE: Typographyluminous.css
+       ========================================= */
+
+    :root {
+      --font-primary: 'Barlow', sans-serif;
+
+      --font-regular: 400;
+      --font-medium: 500;
+      --font-semibold: 600;
+      --font-bold: 700;
+      --font-extrabold: 800;
+
+      --ascend-text-primary: #FAF9F6;
+      --ascend-text-glow:
+        0 0 4px rgba(250, 249, 246, 0.18),
+        0 0 9px rgba(255, 255, 255, 0.07);
+    }
+
+    body {
+      font-family: var(--font-primary);
+      font-weight: var(--font-regular);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      color: var(--ascend-text-primary);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-primary);
+      font-weight: var(--font-bold);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: var(--font-bold);
+    }
+
+    h2, h3 {
+      font-weight: var(--font-semibold);
+    }
+
+    p {
+      font-size: 0.95rem;
+      font-weight: var(--font-regular);
+      line-height: 1.6;
+    }
+
+    label,
+    button,
+    input,
+    select,
+    textarea {
+      font-family: var(--font-primary);
+    }
+
+    button {
+      font-weight: var(--font-semibold);
+    }
+
+    .technical-label {
+      font-size: 0.7rem;
+      font-weight: var(--font-semibold);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .metric-value {
+      font-size: 1.5rem;
+      font-weight: var(--font-semibold);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .text-muted {
+      font-weight: var(--font-regular);
+      opacity: 0.65;
+    }
+
+    .luminous-white {
+      color: var(--ascend-text-primary);
+      text-shadow: var(--ascend-text-glow);
+    }
+
+
+    /* =========================================
+       APPROVED SOURCE: Brand.css
+       ========================================= */
+
+    :root {
+      --ascend-white: #FAF9F6;
+      --ascend-glow:
+        0 0 4px rgba(250, 249, 246, .18),
+        0 0 9px rgba(255, 255, 255, .07);
+    }
+
+    .ascend-wordmark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.045em;
+
+      font-family: 'Barlow', sans-serif;
+      font-size: 72px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0;
+
+      color: var(--ascend-white);
+      text-shadow: var(--ascend-glow);
+      white-space: nowrap;
+    }
+
+    .ascend-letter {
+      display: block;
+    }
+
+    .ascend-e {
+      width: 0.66em;
+      height: 0.69em;
+      flex: 0 0 0.66em;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 0.025em 0;
+    }
+
+    .ascend-e span {
+      display: block;
+      width: 100%;
+      height: 0.105em;
+      min-height: 4px;
+
+      background: var(--ascend-white);
+      box-shadow: var(--ascend-glow);
+
+      clip-path: polygon(
+        12% 0,
+        100% 0,
+        88% 100%,
+        0 100%
+      );
+    }
+
+    @media (max-width: 480px) {
+      .ascend-wordmark {
+        font-size: 48px;
+      }
+    }
+
+
+    /* =========================================
+       DASHBOARD LAYOUT
+       ========================================= */
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    .app {
+      width: 100%;
+      min-height: 100vh;
+      padding: 0 24px 110px;
+    }
+
+
+    /* HEADER */
+
+    .header {
+      height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header .ascend-wordmark {
+      font-size: 21.87px;
+      flex: 0 0 auto;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: rgba(250,249,246,.8);
+    }
+
+    .header-actions svg {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+      stroke-width: 1.6;
+      fill: none;
+    }
+
+
+    /* WELCOME */
+
+    .welcome {
+      margin-top: 23px;
+    }
+
+    .welcome h1 {
+      color: var(--ascend-text-primary);
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -.035em;
+      text-shadow: var(--ascend-text-glow);
+    }
+
+
+    /* CLOCK */
+
+    .clock-section {
+      margin-top: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .clock-shell {
+      width: 228px;
+      height: 228px;
+      flex: 0 0 228px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+
+    .clock-ring {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .clock-track {
+      fill: none;
+      stroke: rgba(250,249,246,.10);
+      stroke-width: 2.5;
+    }
+
+    .clock-progress {
+      fill: none;
+      stroke: var(--ascend-white);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      filter: drop-shadow(0 0 3px rgba(250,249,246,.25));
+      transition: stroke-dashoffset .25s linear;
+    }
+
+
+    /* CAROUSEL — SVG CIRCLE CLIPPING */
+
+    .clock-carousel {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+
+      overflow-x: auto;
+      overflow-y: hidden;
+
+      clip-path: circle(42.29% at 50% 50%);
+      -webkit-clip-path: circle(42.29% at 50% 50%);
+
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      touch-action: auto;
+
+      z-index: 1;
+    }
+
+    .clock-carousel::-webkit-scrollbar {
+      display: none;
+    }
+
+    .carousel-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+    }
+
+    .carousel-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      min-width: 0;
+      height: 100%;
+      position: relative;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      overflow: hidden;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+
+
+    /* CLOCK TIME */
+
+    .clock-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 12px;
+    }
+
+    .clock-time {
+      color: var(--ascend-text-primary);
+      font-size: 42px;
+      font-weight: 600;
+      letter-spacing: -.045em;
+      line-height: 1;
+      text-shadow: var(--ascend-text-glow);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .clock-period {
+      margin-top: 7px;
+      color: var(--ascend-muted);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .16em;
+    }
+
+    :root {
+      --ascend-muted: rgba(250,249,246,.48);
+    }
+
+
+    /* REMINDER CONTENT */
+
+    .reminder-content {
+      width: 100%;
+      height: 100%;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+
+      text-align: center;
+      padding: 30px 35px 48px;
+      overflow: hidden;
+    }
+
+    .reminder-label {
+      color: var(--ascend-muted);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .16em;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .reminder-title {
+      color: var(--ascend-text-primary);
+      font-size: 25px;
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -.035em;
+      text-shadow: var(--ascend-text-glow);
+      overflow-wrap: anywhere;
+      max-width: 100%;
+    }
+
+    .reminder-description {
+      color: var(--ascend-muted);
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.4;
+      margin-top: 10px;
+      max-width: 165px;
+      overflow-wrap: anywhere;
+    }
+
+    .reminder-time {
+      color: rgba(250,249,246,.35);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: .12em;
+      margin-top: 13px;
+    }
+
+
+    /* INDICATORS */
+
+    .carousel-indicators {
+      position: absolute;
+      bottom: 24px;
+      left: 0;
+      right: 0;
+      z-index: 3;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 7px;
+
+      pointer-events: none;
+    }
+
+    .carousel-indicator {
+      width: 6px;
+      height: 6px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(250,249,246,.25);
+      transition: background .2s ease, transform .2s ease;
+      cursor: pointer;
+      pointer-events: auto;
+    }
+
+    .carousel-indicator.active {
+      background: var(--ascend-white);
+      transform: scale(1.15);
+    }
+
+
+    /* CALENDAR */
+
+    .calendar-section {
+      margin-top: 30px;
+      width: 100%;
+    }
+
+    .calendar-strip {
+      display: flex;
+      width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+    }
+
+    .calendar-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .calendar-day {
+      flex: 0 0 20%;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      scroll-snap-align: center;
+      color: var(--ascend-muted);
+      border: 0;
+      background: transparent;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .day-circle {
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(250,249,246,.16);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      background: transparent;
+      transition: background .2s, color .2s;
+    }
+
+    .weekday {
+      font-size: 9px;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+
+    .calendar-date {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .calendar-day.today {
+      color: var(--ascend-background);
+    }
+
+    .calendar-day.today .day-circle {
+      background: var(--ascend-white);
+      border-color: var(--ascend-white);
+      box-shadow: var(--ascend-glow);
+    }
+
+    .calendar-day.today .weekday,
+    .calendar-day.today .calendar-date {
+      color: var(--ascend-background);
+    }
+
+
+    /* TODAY'S TASK */
+
+    .tasks-section {
+      margin-top: 36px;
+    }
+
+    .tasks-heading {
+      color: var(--ascend-text-primary);
+      font-size: 23px;
+      font-weight: 600;
+      letter-spacing: -.025em;
+      text-shadow: var(--ascend-text-glow);
+      margin-bottom: 22px;
+    }
+
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 23px;
+    }
+
+    .task-item {
+      width: 100%;
+    }
+
+    .task-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .task-name {
+      color: rgba(250,249,246,.9);
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: .01em;
+    }
+
+    .task-percentage {
+      color: var(--ascend-muted);
+      font-size: 13px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .task-track {
+      width: 100%;
+      height: 5px;
+      background: rgba(250,249,246,.12);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .task-fill {
+      height: 100%;
+      background: var(--ascend-white);
+      border-radius: 10px;
+      box-shadow: 0 0 7px rgba(250,249,246,.18);
+    }
+
+
+    /* BOTTOM NAVIGATION */
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      min-height: 78px;
+      padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+
+      background: rgba(23,25,28,.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid rgba(255,255,255,.035);
+    }
+
+    .nav-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: rgba(250,249,246,.48);
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .015em;
+      white-space: nowrap;
+    }
+
+    .nav-item svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      stroke-width: 1.6;
+      fill: none;
+    }
+
+    .nav-item.active {
+      color: var(--ascend-text-primary);
+      text-shadow: var(--ascend-text-glow);
+    }
+
+
+    /* RESPONSIVE */
+
+    @media (max-width: 360px) {
+      .app {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .header .ascend-wordmark {
+        font-size: 19.68px;
+      }
+
+      .clock-shell {
+        width: 204px;
+        height: 204px;
+        flex-basis: 204px;
+      }
+
+      .clock-time {
+        font-size: 38px;
+      }
+
+      .day-circle {
+        width: 38px;
+        height: 38px;
+      }
+
+      .nav-item {
+        font-size: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="app">
+
+    <header class="header">
+      <div class="ascend-wordmark" aria-label="ASCEND">
+        <span class="ascend-letter">ASC</span>
+        <span class="ascend-e" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+        <span class="ascend-letter">ND</span>
+      </div>
+
+      <div class="header-actions">
+        <svg viewBox="0 0 24 24" aria-label="Search">
+          <circle cx="10.8" cy="10.8" r="6.8"></circle>
+          <path d="m16 16 4.5 4.5"></path>
+        </svg>
+
+        <svg viewBox="0 0 24 24" aria-label="Menu">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </div>
+    </header>
+
+    <section class="welcome">
+      <h1 class="luminous-white">Good morning.</h1>
+    </section>
+
+    <!-- CLOCK AND REMINDERS -->
+
+    <section class="clock-section">
+      <div class="clock-shell">
+
+        <svg class="clock-ring" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="clock-track" cx="60" cy="60" r="52"></circle>
+          <circle class="clock-progress" id="clockProgress" cx="60" cy="60" r="52"></circle>
+        </svg>
+
+        <div class="clock-carousel" id="clockCarousel">
+          <div class="carousel-track" id="carouselTrack"></div>
+        </div>
+
+        <div class="carousel-indicators" id="carouselIndicators" aria-label="Clock and reminder slides"></div>
+
+      </div>
+    </section>
+
+    <!-- CALENDAR -->
+
+    <section class="calendar-section">
+      <div class="calendar-strip" id="calendarStrip" aria-label="Calendar dates"></div>
+    </section>
+
+    <!-- TODAY'S TASK -->
+
+    <section class="tasks-section">
+      <h2 class="tasks-heading luminous-white">Today's Task</h2>
+
+      <div class="task-list">
+
+        <div class="task-item">
+          <div class="task-info">
+            <span class="task-name">Daily Routine</span>
+            <span class="task-percentage">75%</span>
+          </div>
+          <div class="task-track">
+            <div class="task-fill" style="width:75%"></div>
+          </div>
+        </div>
+
+        <div class="task-item">
+          <div class="task-info">
+            <span class="task-name">Fitness</span>
+            <span class="task-percentage">40%</span>
+          </div>
+          <div class="task-track">
+            <div class="task-fill" style="width:40%"></div>
+          </div>
+        </div>
+
+        <div class="task-item">
+          <div class="task-info">
+            <span class="task-name">Personal Growth</span>
+            <span class="task-percentage">20%</span>
+          </div>
+          <div class="task-track">
+            <div class="task-fill" style="width:20%"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- BOTTOM NAVIGATION -->
+
+  <nav class="bottom-nav">
+    <a href="#" class="nav-item active">
+      <svg viewBox="0 0 24 24">
+        <path d="m3 10 9-7 9 7"></path>
+        <path d="M5 9v11h14V9"></path>
+        <path d="M9 20v-7h6v7"></path>
+      </svg>
+      <span>Home</span>
+    </a>
+
+    <a href="#" class="nav-item">
+      <svg viewBox="0 0 24 24">
+        <path d="M6 4v5M4 4v5M8 4v5M6 9v11"></path>
+        <path d="M16 4c-2 3-2 7 0 9h3V4"></path>
+        <path d="M18 13v7"></path>
+      </svg>
+      <span>Fitness</span>
+    </a>
+
+    <a href="#" class="nav-item">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 3c-4 5-7 8-7 12a7 7 0 0 0 14 0c0-4-3-7-7-12Z"></path>
+        <path d="M9 15c.4 1.5 1.4 2.3 3 2.5"></path>
+      </svg>
+      <span>Nourish</span>
+    </a>
+
+    <a href="#" class="nav-item">
+      <svg viewBox="0 0 24 24">
+        <rect x="3" y="6" width="18" height="14" rx="2"></rect>
+        <path d="M3 10h18M7 15h4"></path>
+      </svg>
+      <span>Fortune</span>
+    </a>
+
+    <a href="#" class="nav-item">
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M12 7v5l3 2"></path>
+      </svg>
+      <span>Rhythm</span>
+    </a>
+  </nav>
+
+
+  <script>
+    /* CLOCK — FULL 24-HOUR PROGRESS */
+
+    const clockCarousel = document.getElementById('clockCarousel');
+    const carouselTrack = document.getElementById('carouselTrack');
+    const carouselIndicators = document.getElementById('carouselIndicators');
+
+    const radius = 52;
+    const circumference = 2 * Math.PI * radius;
+    const clockProgress = document.getElementById('clockProgress');
+
+    clockProgress.style.strokeDasharray =
+      `${circumference} ${circumference}`;
+
+    function updateClock() {
+      const now = new Date();
+
+      let hours = now.getHours();
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+
+      const period = hours >= 12 ? 'PM' : 'AM';
+      hours = hours % 12 || 12;
+
+      const clockTime = document.getElementById('clockTime');
+      const clockPeriod = document.getElementById('clockPeriod');
+
+      if (clockTime && clockPeriod) {
+        clockTime.textContent = `${hours}:${minutes}`;
+        clockPeriod.textContent = period;
+      }
+
+      const secondsToday =
+        now.getHours() * 3600 +
+        now.getMinutes() * 60 +
+        now.getSeconds() +
+        now.getMilliseconds() / 1000;
+
+      const dailyProgress = secondsToday / 86400;
+
+      clockProgress.style.strokeDashoffset =
+        circumference * (1 - dailyProgress);
+    }
+
+
+    /* REMINDER EXAMPLES */
+
+    const IMPORTANT_REMINDERS = [
+      {
+        id: 'reminder-1',
+        time: '08:00',
+        title: 'Review your priorities',
+        description: 'Keep your attention on what matters today.'
+      },
+      {
+        id: 'reminder-2',
+        time: '14:00',
+        title: 'Stay consistent',
+        description: 'Small actions build long-term progress.'
+      }
+    ];
+
+    function getActiveReminders(now = new Date()) {
+      const currentMinutes =
+        now.getHours() * 60 + now.getMinutes();
+
+      return IMPORTANT_REMINDERS.filter(reminder => {
+        const [hours, minutes] = reminder.time.split(':').map(Number);
+        const reminderMinutes = hours * 60 + minutes;
+
+        return currentMinutes >= reminderMinutes;
+      });
+    }
+
+    function formatReminderTime(time) {
+      const [hours, minutes] = time.split(':').map(Number);
+      const period = hours >= 12 ? 'PM' : 'AM';
+      const displayHours = hours % 12 || 12;
+
+      return `${displayHours}:${String(minutes).padStart(2, '0')} ${period}`;
+    }
+
+
+    /* CAROUSEL STATE */
+
+    let activeReminders = [];
+    let slides = [];
+    let activeSlideIndex = 0;
+    let manualClockOverride = false;
+    let scrollTimer = null;
+
+    function createClockSlide() {
+      const slide = document.createElement('div');
+      slide.className = 'carousel-slide';
+      slide.dataset.slideId = 'clock';
+
+      slide.innerHTML = `
+        <div class="clock-content">
+          <span class="clock-time" id="clockTime">12:00</span>
+          <span class="clock-period" id="clockPeriod">AM</span>
+        </div>
+      `;
+
+      return slide;
+    }
+
+    function createReminderSlide(reminder) {
+      const slide = document.createElement('div');
+      slide.className = 'carousel-slide';
+      slide.dataset.slideId = reminder.id;
+
+      const content = document.createElement('div');
+      content.className = 'reminder-content';
+
+      const label = document.createElement('span');
+      label.className = 'reminder-label';
+      label.textContent = 'Important';
+
+      const title = document.createElement('h2');
+      title.className = 'reminder-title';
+      title.textContent = reminder.title;
+
+      content.append(label, title);
+
+      if (reminder.description) {
+        const description = document.createElement('p');
+        description.className = 'reminder-description';
+        description.textContent = reminder.description;
+        content.appendChild(description);
+      }
+
+      const time = document.createElement('span');
+      time.className = 'reminder-time';
+      time.textContent = formatReminderTime(reminder.time);
+
+      content.appendChild(time);
+      slide.appendChild(content);
+
+      return slide;
+    }
+
+    function updateIndicators() {
+      const indicators =
+        carouselIndicators.querySelectorAll('.carousel-indicator');
+
+      indicators.forEach((indicator, index) => {
+        indicator.classList.toggle(
+          'active',
+          index === activeSlideIndex
+        );
+      });
+    }
+
+    function goToSlide(index, userInitiated = false) {
+      if (index < 0 || index >= slides.length) return;
+
+      activeSlideIndex = index;
+
+      if (userInitiated) {
+        manualClockOverride = slides[index].id === 'clock';
+      }
+
+      clockCarousel.scrollTo({
+        left: index * clockCarousel.clientWidth,
+        behavior: 'smooth'
+      });
+
+      updateIndicators();
+    }
+
+    function createIndicator(index) {
+      const indicator = document.createElement('button');
+
+      indicator.type = 'button';
+      indicator.className = 'carousel-indicator';
+
+      indicator.setAttribute(
+        'aria-label',
+        index === 0 ? 'Show clock' : `Show reminder ${index}`
+      );
+
+      indicator.addEventListener('click', () => {
+        goToSlide(index, true);
+      });
+
+      return indicator;
+    }
+
+    function renderCarousel(initialLoad = false) {
+      const previousSlideId =
+        slides[activeSlideIndex]?.id || 'clock';
+
+      activeReminders = getActiveReminders();
+
+      slides = [
+        { id: 'clock', type: 'clock' },
+        ...activeReminders.map(reminder => ({
+          id: reminder.id,
+          type: 'reminder',
+          reminder
+        }))
+      ];
+
+      let nextIndex = slides.findIndex(
+        slide => slide.id === previousSlideId
+      );
+
+      if (initialLoad) {
+        nextIndex = activeReminders.length > 0 ? 1 : 0;
+      }
+
+      if (nextIndex === -1) {
+        nextIndex = 0;
+      }
+
+      if (manualClockOverride) {
+        nextIndex = 0;
+      }
+
+      activeSlideIndex = nextIndex;
+
+      carouselTrack.innerHTML = '';
+      carouselIndicators.innerHTML = '';
+
+      slides.forEach((slideData, index) => {
+        const slide = slideData.type === 'clock'
+          ? createClockSlide()
+          : createReminderSlide(slideData.reminder);
+
+        carouselTrack.appendChild(slide);
+        carouselIndicators.appendChild(createIndicator(index));
+      });
+
+      updateIndicators();
+      updateClock();
+
+      clockCarousel.scrollLeft =
+        activeSlideIndex * clockCarousel.clientWidth;
+    }
+
+
+    /* SWIPE TRACKING */
+
+    clockCarousel.addEventListener('scroll', () => {
+      clearTimeout(scrollTimer);
+
+      scrollTimer = setTimeout(() => {
+        const slideWidth = clockCarousel.clientWidth;
+
+        if (!slideWidth || !slides.length) return;
+
+        const index = Math.round(
+          clockCarousel.scrollLeft / slideWidth
+        );
+
+        const boundedIndex = Math.max(
+          0,
+          Math.min(index, slides.length - 1)
+        );
+
+        if (boundedIndex !== activeSlideIndex) {
+          activeSlideIndex = boundedIndex;
+
+          if (slides[activeSlideIndex].id === 'clock') {
+            manualClockOverride = true;
+          } else {
+            manualClockOverride = false;
+          }
+
+          updateIndicators();
+        }
+      }, 100);
+    });
+
+
+    /* REFRESH ACTIVE REMINDERS */
+
+    function refreshReminders() {
+      const previousIds = activeReminders.map(
+        reminder => reminder.id
+      );
+
+      const nextReminders = getActiveReminders();
+
+      const nextIds = nextReminders.map(
+        reminder => reminder.id
+      );
+
+      const hasChanged =
+        previousIds.length !== nextIds.length ||
+        previousIds.some((id, index) => id !== nextIds[index]);
+
+      if (hasChanged) {
+        renderCarousel(false);
+      }
+    }
+
+
+    /* CALENDAR */
+
+    const calendarStrip = document.getElementById('calendarStrip');
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    function renderCalendar() {
+      calendarStrip.innerHTML = '';
+
+      for (let offset = -7; offset < 23; offset++) {
+        const date = new Date(today);
+        date.setDate(today.getDate() + offset);
+
+        const isToday = offset === 0;
+
+        const weekday = new Intl.DateTimeFormat('en-US', {
+          weekday: 'short'
+        }).format(date);
+
+        const dayButton = document.createElement('button');
+        dayButton.type = 'button';
+        dayButton.className = 'calendar-day';
+
+        if (isToday) {
+          dayButton.classList.add('today');
+        }
+
+        dayButton.innerHTML = `
+          <span class="day-circle">
+            <span class="weekday">${weekday}</span>
+            <span class="calendar-date">${date.getDate()}</span>
+          </span>
+        `;
+
+        dayButton.setAttribute(
+          'aria-label',
+          new Intl.DateTimeFormat('en-US', {
+            weekday: 'long',
+            month: 'long',
+            day: 'numeric',
+            year: 'numeric'
+          }).format(date)
+        );
+
+        calendarStrip.appendChild(dayButton);
+
+        if (isToday) {
+          requestAnimationFrame(() => {
+            const targetScroll =
+              dayButton.offsetLeft -
+              (calendarStrip.clientWidth - dayButton.clientWidth) / 2;
+
+            calendarStrip.scrollTo({
+              left: targetScroll,
+              behavior: 'instant'
+            });
+          });
+        }
+      }
+    }
+
+
+    /* INITIALIZE */
+
+    renderCarousel(true);
+    renderCalendar();
+    updateClock();
+
+    setInterval(updateClock, 1000);
+    setInterval(refreshReminders, 15000);
+
+  </script>
+</body>
+</html>
