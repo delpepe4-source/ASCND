@@ -269,48 +269,28 @@
 .fitness-workout-button {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
+  gap: 10px;
   margin-top: 23px;
-  padding: 9px 17px 9px 10px;
+  padding: 8px 0;
 
   background: transparent;
-  border: 1px solid rgba(250, 249, 246, 0.22);
-  border-radius: 10px;
+  border: none;
 
   color: var(--ascend-white);
   font-family: var(--font-primary);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   letter-spacing: 0.01em;
 
   cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease;
+  transition: opacity 0.2s ease;
 }
 
 .fitness-workout-button:hover {
-  background: rgba(250, 249, 246, 0.06);
-  border-color: rgba(250, 249, 246, 0.45);
-}
-
-.fitness-workout-button:focus-visible {
-  outline: 2px solid var(--ascend-white);
-  outline-offset: 3px;
+  opacity: 0.7;
 }
 
 .fitness-workout-play {
-  width: 30px;
-  height: 30px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  border: 1px solid rgba(250, 249, 246, 0.45);
-  border-radius: 50%;
-}
-
-.fitness-workout-play svg {
-  width: 13px;
-  height: 13px;
-  fill: var(--ascend-white);
-  margin-left: 2px;
+  font-size: 15px;
+  color: var(--ascend-white);
 }
