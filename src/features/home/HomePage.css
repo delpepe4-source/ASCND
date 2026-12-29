@@ -284,6 +284,7 @@
 }
 
 /* CALENDAR */
+/* CALENDAR */
 
 .calendar-section {
   width: 100%;
@@ -292,14 +293,12 @@
 
 .calendar-strip {
   display: flex;
-
   width: 100%;
 
   overflow-x: auto;
   overflow-y: hidden;
 
   scroll-snap-type: x mandatory;
-
   scrollbar-width: none;
 
   -webkit-overflow-scrolling: touch;
@@ -324,13 +323,15 @@
   color: rgba(250, 249, 246, 0.48);
 }
 
+/* DATE CIRCLE */
+
 .day-circle {
   width: 40px;
   height: 40px;
+  flex: 0 0 40px;
 
   display: flex;
   flex-direction: column;
-
   align-items: center;
   justify-content: center;
 
@@ -340,13 +341,15 @@
   background: transparent;
 }
 
-.day-circle.today {
-  background: var(--ascend-white);
+/* PERMANENT CURRENT DATE */
+
+.calendar-day .day-circle.today {
+  background-color: #faf9f6;
 }
 
-.day-circle.today .weekday,
-.day-circle.today .calendar-date {
-  color: var(--ascend-background);
+.calendar-day .day-circle.today .weekday,
+.calendar-day .day-circle.today .calendar-date {
+  color: #17191c;
 }
 
 .weekday {
@@ -363,17 +366,19 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* EVENT DOT */
+/* EVENT DOT — CENTERED UNDER DATE */
 
 .calendar-event-trigger {
   width: 24px;
-  height: 18px;
+  height: 14px;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
+  margin-top: 1px;
   padding: 0;
+
   border: 0;
   background: transparent;
 
@@ -386,19 +391,19 @@
 
   width: 5px;
   height: 5px;
+  flex: 0 0 5px;
 
   border-radius: 50%;
 
-  background: var(--ascend-white);
+  background: #faf9f6;
 
-  box-shadow:
-    0 0 3px rgba(250, 249, 246, 0.45),
-    0 0 6px rgba(250, 249, 246, 0.15);
+  box-shadow: 0 0 4px rgba(250, 249, 246, 0.35);
 }
 
 .calendar-event-spacer {
   width: 24px;
-  height: 18px;
+  height: 15px;
+  flex: 0 0 15px;
 }
 
 /* EVENT TITLE */
@@ -408,7 +413,7 @@
 
   margin-top: 8px;
 
-  color: var(--ascend-white);
+  color: #faf9f6;
 
   font-size: 12px;
   font-weight: 500;
@@ -423,8 +428,9 @@
   .day-circle {
     width: 38px;
     height: 38px;
+    flex-basis: 38px;
   }
-}
+   
 /* TODAY'S TASK */
 
 .tasks-section {
