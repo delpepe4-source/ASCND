@@ -1,0 +1,90 @@
+
+/* =========================================
+   ASCEND — TYPOGRAPHY
+   Typeface: Barlow
+   Direction: Industrial / Technical
+   ========================================= */
+
+/* Import Barlow */
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap');
+
+/* Typography variables */
+:root {
+  --font-primary: 'Barlow', sans-serif;
+
+  --font-regular: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+  --font-extrabold: 800;
+}
+
+/* Global typography */
+body {
+  font-family: var(--font-primary);
+  font-weight: var(--font-regular);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-primary);
+  font-weight: var(--font-bold);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+/* Main heading */
+h1 {
+  font-size: 2rem;
+  font-weight: var(--font-bold);
+}
+
+/* Section headings */
+h2, h3 {
+  font-weight: var(--font-semibold);
+}
+
+/* Body text */
+p {
+  font-size: 0.95rem;
+  font-weight: var(--font-regular);
+  line-height: 1.6;
+}
+
+/* Labels and interface text */
+label,
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-primary);
+}
+
+/* Buttons */
+button {
+  font-weight: var(--font-semibold);
+}
+
+/* Technical labels */
+.technical-label {
+  font-size: 0.7rem;
+  font-weight: var(--font-semibold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Metrics and numerical data */
+.metric-value {
+  font-size: 1.5rem;
+  font-weight: var(--font-semibold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* Secondary text */
+.text-muted {
+  font-weight: var(--font-regular);
+  opacity: 0.65;
+}
