@@ -2,15 +2,15 @@
    ASCEND — HOME PAGE
    ========================================================= */
 
+/* WELCOME GREETING */
+
 .welcome-section {
-  overflow: hidden;
-  max-height: 80px;
   opacity: 1;
-  margin-bottom: 24px;
+  transition: opacity 0.8s ease;
 }
 
 .welcome-section.welcome-hidden {
-  animation: welcomeFadeOut 0.8s ease forwards;
+  opacity: 0;
   pointer-events: none;
 }
 
