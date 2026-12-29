@@ -264,20 +264,28 @@
     width: 11px;
   }
 }
+/* WORKOUT ACTIONS */
+
+.fitness-workout-actions {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 23px;
+}
+
 /* START WORKOUT BUTTON */
 
 .fitness-workout-button {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  margin-top: 23px;
   padding: 8px 0;
 
   background: none;
   border: none;
-  box-shadow: none;
-
   color: var(--ascend-white);
+
   font-family: var(--font-primary);
   font-size: 19px;
   font-weight: 600;
@@ -287,12 +295,39 @@
   transition: opacity 0.2s ease;
 }
 
-.fitness-workout-button:hover {
-  opacity: 0.7;
+.fitness-workout-button:hover,
+.fitness-calendar-button:hover {
+  opacity: 0.65;
 }
 
 .fitness-workout-play {
   font-size: 23px;
   line-height: 1;
   color: var(--ascend-white);
+}
+
+/* CALENDAR BUTTON */
+
+.fitness-calendar-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+
+  background: none;
+  border: none;
+  color: var(--ascend-white);
+
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.fitness-calendar-button svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
