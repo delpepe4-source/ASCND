@@ -321,6 +321,8 @@
 }
 
 .calendar-day {
+  position: relative;
+
   flex: 0 0 20%;
   min-width: 0;
 
