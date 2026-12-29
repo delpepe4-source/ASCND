@@ -1,3 +1,4 @@
+
 import React from "react";
 
 const NAV_ITEMS = [
@@ -15,9 +16,13 @@ const NAV_ITEMS = [
     label: "Fitness",
     icon: (
       <>
-        <path d="M6 4v5M4 4v5M8 4v5M6 9v11" />
-        <path d="M16 4c-2 3-2 7 0 9h3V4" />
-        <path d="M18 13v7" />
+        <path d="M6 5v14" />
+        <path d="M4 7v10" />
+        <path d="M8 7v10" />
+        <path d="M18 5v14" />
+        <path d="M16 7v10" />
+        <path d="M20 7v10" />
+        <path d="M8 12h8" />
       </>
     ),
   },
