@@ -15,13 +15,9 @@ export default function WelcomeSection() {
   const [visible, setVisible] = useState(true);
   const [greeting] = useState(getGreeting);
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setVisible(false);
-    }, 4000);
-
-    return () => clearTimeout(timer);
-  }, []);
+useEffect(() => {
+  setVisible(true);
+}, []);
 
   return (
     <section
