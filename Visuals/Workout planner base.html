@@ -8,11 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-/* =========================================
-   APPROVED ASCEND SOURCES
-   background(1).css + Typographyluminous.css + Brand.css
-   ========================================= */
 :root {
   --ascend-background: #17191C;
   --font-primary: 'Barlow', sans-serif;
@@ -28,10 +25,12 @@
   --muted: rgba(250,249,246,.48);
   --line: rgba(250,249,246,.10);
 }
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
+
 body {
   background-color: var(--ascend-background);
-  color: #F5F6F8;
+  color: var(--ascend-text-primary);
   min-height: 100vh;
   position: relative;
   isolation: isolate;
@@ -40,6 +39,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
 body::before {
   content: "";
   position: fixed;
@@ -49,202 +49,693 @@ body::before {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.20'/%3E%3C/svg%3E");
   opacity: .20;
 }
+
 #root, #app, .app { position: relative; z-index: 1; }
-h1,h2,h3,h4,h5,h6 { font-family: var(--font-primary); font-weight: var(--font-bold); line-height: 1.15; letter-spacing: -.025em; }
-p { font-size: .95rem; font-weight: var(--font-regular); line-height: 1.6; }
+
+h1,h2,h3,h4,h5,h6 {
+  font-family: var(--font-primary);
+  font-weight: var(--font-bold);
+  line-height: 1.15;
+  letter-spacing: -.025em;
+}
+
+p {
+  font-size: .95rem;
+  font-weight: var(--font-regular);
+  line-height: 1.6;
+}
+
 button,input,select,textarea { font-family: var(--font-primary); }
 button { font-weight: var(--font-semibold); cursor: pointer; }
-.luminous-white { color: var(--ascend-text-primary); text-shadow: var(--ascend-text-glow); }
-.technical-label { font-size: .7rem; font-weight: var(--font-semibold); letter-spacing: .12em; text-transform: uppercase; }
 
-/* APPROVED BRAND WORDMARK — same construction as Fitness.html */
+.luminous-white {
+  color: var(--ascend-text-primary);
+  text-shadow: var(--ascend-text-glow);
+}
+
+.technical-label {
+  font-size: .7rem;
+  font-weight: var(--font-semibold);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+/* BRAND WORDMARK */
+
 .ascend-wordmark {
-  display: inline-flex; align-items: center; justify-content: center; gap: .045em;
-  font-family: 'Barlow',sans-serif; font-size: 72px; font-weight: 800;
-  line-height: 1; letter-spacing: 0; color: var(--ascend-white);
-  text-shadow: var(--ascend-glow); white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .045em;
+  font-family: 'Barlow',sans-serif;
+  font-size: 72px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--ascend-white);
+  text-shadow: var(--ascend-glow);
+  white-space: nowrap;
 }
+
 .ascend-letter { display: block; }
+
 .ascend-e {
-  width: .66em; height: .69em; flex: 0 0 .66em;
-  display: flex; flex-direction: column; justify-content: space-between; padding: .025em 0;
+  width: .66em;
+  height: .69em;
+  flex: 0 0 .66em;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: .025em 0;
 }
+
 .ascend-e span {
-  display: block; width: 100%; height: .105em; min-height: 4px;
-  background: var(--ascend-white); box-shadow: var(--ascend-glow);
+  display: block;
+  width: 100%;
+  height: .105em;
+  min-height: 4px;
+  background: var(--ascend-white);
+  box-shadow: var(--ascend-glow);
   clip-path: polygon(12% 0,100% 0,88% 100%,0 100%);
 }
-@media (max-width:480px) { .ascend-wordmark { font-size:48px; } }
 
-/* PAGE + HEADER — matched to Home and Fitness */
-.app { width:100%; min-height:100vh; padding:0 24px 60px; }
-.header { height:66px; display:flex; align-items:center; justify-content:space-between; }
-.header .ascend-wordmark { font-size:21.87px; flex:0 0 auto; }
-.header-actions { display:flex; align-items:center; gap:22px; color:rgba(250,249,246,.8); }
-.header-actions button { border:0; padding:0; background:none; color:inherit; display:grid; place-items:center; }
-.header-actions svg { width:19px; height:19px; stroke:currentColor; stroke-width:1.6; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+@media (max-width:480px) {
+  .ascend-wordmark { font-size:48px; }
+}
+
+/* PAGE + HEADER */
+
+.app {
+  width:100%;
+  min-height:100vh;
+  padding:0 24px 60px;
+}
+
+.header {
+  height:66px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.header .ascend-wordmark {
+  font-size:21.87px;
+  flex:0 0 auto;
+}
+
+.header-actions {
+  display:flex;
+  align-items:center;
+  gap:22px;
+  color:rgba(250,249,246,.8);
+}
+
+.header-actions button {
+  border:0;
+  padding:0;
+  background:none;
+  color:inherit;
+  display:grid;
+  place-items:center;
+}
+
+.header-actions svg {
+  width:19px;
+  height:19px;
+  stroke:currentColor;
+  stroke-width:1.6;
+  fill:none;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
 .page-title {
-  margin-top:23px; color:var(--ascend-text-primary); font-size:32px;
-  font-weight:600; line-height:1.15; letter-spacing:-.035em;
+  margin-top:23px;
+  color:var(--ascend-text-primary);
+  font-size:32px;
+  font-weight:600;
+  line-height:1.15;
+  letter-spacing:-.035em;
   text-shadow:var(--ascend-text-glow);
 }
-.page-subtitle { margin-top:7px; color:var(--muted); font-size:12px; line-height:1.5; }
+
+.page-subtitle {
+  margin-top:7px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.5;
+}
 
 /* SECTIONS */
+
 .section { margin-top:34px; }
-.section-heading { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
-.section-heading h2 { color:var(--ascend-text-primary); font-size:23px; font-weight:600; line-height:1.15; letter-spacing:-.025em; text-shadow:var(--ascend-text-glow); }
+
+.section-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:16px;
+}
+
+.section-heading h2 {
+  color:var(--ascend-text-primary);
+  font-size:23px;
+  font-weight:600;
+  line-height:1.15;
+  letter-spacing:-.025em;
+  text-shadow:var(--ascend-text-glow);
+}
+
 .section-heading .technical-label { color:var(--muted); }
 
-/* SEARCH + FILTER: one horizontal row */
-.browser-toolbar { display:flex; align-items:center; gap:9px; width:100%; }
+/* SEARCH + FILTER */
+
+.browser-toolbar {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  width:100%;
+}
+
 .search-box {
-  height:44px; flex:1; min-width:0; display:flex; align-items:center; gap:10px;
-  padding:0 13px; background:rgba(250,249,246,.055); border-radius:7px;
-}
-.search-box svg { width:17px; height:17px; flex:0 0 auto; fill:none; stroke:rgba(250,249,246,.52); stroke-width:1.6; }
-.search-box input { flex:1; min-width:0; border:0; outline:0; background:transparent; color:var(--ascend-white); font-size:13px; }
-.search-box input::placeholder { color:rgba(250,249,246,.38); }
-.filter-wrap { position:relative; flex:0 0 auto; }
-.filter-button {
-  height:44px; min-width:82px; display:flex; align-items:center; justify-content:center; gap:7px;
-  padding:0 11px; border:1px solid rgba(250,249,246,.12); border-radius:7px;
-  background:rgba(250,249,246,.045); color:rgba(250,249,246,.82); font-size:12px;
-}
-.filter-button svg { width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
-.filter-panel {
-  display:none; position:absolute; z-index:10; top:51px; right:0; width:min(250px,calc(100vw - 48px));
-  padding:15px; border:1px solid rgba(250,249,246,.14); border-radius:8px;
-  background:#202327; box-shadow:0 12px 35px rgba(0,0,0,.35);
-}
-.filter-panel.open { display:block; }
-.filter-title { margin-bottom:12px; font-size:13px; font-weight:600; }
-.filter-options { display:grid; grid-template-columns:1fr 1fr; gap:12px 8px; }
-.filter-option { display:flex; align-items:center; gap:7px; color:rgba(250,249,246,.76); font-size:12px; }
-.filter-option input { accent-color:var(--ascend-white); width:13px; height:13px; }
-.filter-actions { display:flex; align-items:center; justify-content:space-between; margin-top:17px; padding-top:12px; border-top:1px solid var(--line); }
-.clear-filter { border:0; background:none; color:var(--muted); font-size:11px; }
-.apply-filter { padding:7px 14px; border:0; border-radius:4px; background:var(--ascend-white); color:var(--ascend-background); font-size:11px; font-weight:700; }
-.exercise-results {
-  display:none; max-height:220px; overflow-y:auto; margin-top:12px;
-  border-top:1px solid var(--line); scrollbar-width:thin; scrollbar-color:rgba(250,249,246,.22) transparent;
-}
-.exercise-results.visible { display:block; }
-.exercise-row { min-height:53px; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:9px 3px; border-bottom:1px solid rgba(250,249,246,.075); }
-.exercise-name { color:var(--ascend-text-primary); font-size:13px; font-weight:500; }
-.exercise-category { margin-top:3px; color:var(--muted); font-size:10px; }
-.exercise-add { width:28px; height:28px; flex:0 0 28px; border:1px solid rgba(250,249,246,.22); border-radius:5px; background:transparent; color:var(--ascend-white); font-size:17px; line-height:1; }
-.empty-results { padding:18px 3px; color:var(--muted); font-size:12px; }
-
-/* CALENDAR */
-.calendar-section { margin-top:35px; }
-.calendar-card { padding:17px 13px 15px; border:1px solid rgba(250,249,246,.075); border-radius:8px; background:rgba(250,249,246,.025); }
-.calendar-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:19px; }
-.month-label { color:var(--ascend-text-primary); font-size:16px; font-weight:600; letter-spacing:-.01em; }
-.month-controls { display:flex; align-items:center; gap:5px; }
-.month-controls button { width:30px; height:30px; display:grid; place-items:center; border:0; border-radius:5px; background:rgba(250,249,246,.055); color:rgba(250,249,246,.75); font-size:18px; }
-.weekdays,.calendar-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:5px; }
-.weekdays { margin-bottom:8px; }
-.weekdays span { text-align:center; color:rgba(250,249,246,.38); font-size:10px; font-weight:600; text-transform:uppercase; }
-.calendar-grid { row-gap:6px; }
-.calendar-day {
-  position:relative; width:100%; height:43px; display:flex; flex-direction:column;
-  align-items:center; justify-content:center; gap:3px; border:0; border-radius:5px;
-  background:transparent; color:rgba(250,249,246,.68); font-size:12px; font-weight:500;
-}
-.calendar-day.outside { visibility:hidden; }
-.calendar-day.past { color:rgba(250,249,246,.28); }
-.calendar-day.today:not(.selected) .day-number { color:var(--ascend-white); text-decoration:underline; text-underline-offset:4px; text-decoration-color:rgba(250,249,246,.5); }
-.calendar-day.selected { background:var(--ascend-white); color:var(--ascend-background); font-weight:700; }
-.calendar-day .schedule-plus { position:absolute; top:3px; right:5px; display:grid; place-items:center; width:13px; height:13px; color:var(--ascend-background); font-size:14px; font-weight:700; line-height:1; }
-.planned-dot { width:4px; height:4px; border-radius:50%; background:currentColor; }
-.selected-date { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:18px; padding:14px 13px; border:1px solid var(--line); border-radius:7px; background:rgba(250,249,246,.035); }
-.selected-date-label { color:var(--muted); font-size:10px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; }
-.selected-date-value { margin-top:4px; color:var(--ascend-text-primary); font-size:14px; font-weight:600; }
-.date-status { color:var(--muted); font-size:10px; text-align:right; }
-.schedule-button { width:100%; min-height:48px; margin-top:13px; display:flex; align-items:center; justify-content:center; gap:9px; border:0; border-radius:6px; background:var(--ascend-white); color:var(--ascend-background); font-size:13px; font-weight:700; letter-spacing:.01em; box-shadow:var(--ascend-glow); }
-.schedule-button:active { transform:scale(.99); }
-.schedule-button svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
-.schedule-button.hidden { display:none; }
-.past-message { display:none; margin-top:13px; padding:13px; border-radius:6px; background:rgba(250,249,246,.035); color:var(--muted); font-size:11px; text-align:center; line-height:1.5; }
-.past-message.visible { display:block; }
-
-/* CURRENT BUILD NOTICE */
-.notice-backdrop { display:none; position:fixed; z-index:30; inset:0; align-items:center; justify-content:center; padding:24px; background:rgba(0,0,0,.65); }
-.notice-backdrop.open { display:flex; }
-.notice { width:100%; max-width:340px; padding:22px; border:1px solid rgba(250,249,246,.15); border-radius:9px; background:#202327; }
-.notice h3 { color:var(--ascend-text-primary); font-size:19px; font-weight:600; }
-.notice p { margin-top:9px; color:var(--muted); font-size:13px; line-height:1.6; }
-.notice-date { color:var(--ascend-white); font-weight:600; }
-.notice-close { width:100%; height:40px; margin-top:18px; border:0; border-radius:5px; background:var(--ascend-white); color:var(--ascend-background); font-size:12px; font-weight:700; }
-@media (max-width:360px) {
-  .app { padding-left:19px; padding-right:19px; }
-  .calendar-card { padding-left:9px; padding-right:9px; }
-  .weekdays,.calendar-grid { gap:3px; }
-  .filter-button { min-width:76px; padding:0 8px; }
-}
-
-/* FLAT ASCEND LAYOUT — no cards, panels, or padded content surfaces */
-.search-box {
+  height:44px;
+  flex:1;
+  min-width:0;
+  display:flex;
+  align-items:center;
+  gap:10px;
   padding:0;
   background:transparent;
   border-radius:0;
   border-bottom:1px solid var(--line);
 }
+
+.search-box svg {
+  width:17px;
+  height:17px;
+  flex:0 0 auto;
+  fill:none;
+  stroke:rgba(250,249,246,.52);
+  stroke-width:1.6;
+}
+
+.search-box input {
+  flex:1;
+  min-width:0;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:var(--ascend-white);
+  font-size:13px;
+}
+
+.search-box input::placeholder { color:rgba(250,249,246,.38); }
+
+.filter-wrap {
+  position:relative;
+  flex:0 0 auto;
+}
+
 .filter-button {
-  padding:0;
+  height:44px;
   min-width:auto;
-  border:0;
-  border-radius:0;
-  background:transparent;
-}
-.filter-panel {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
   padding:0;
   border:0;
   border-radius:0;
   background:transparent;
-  box-shadow:none;
+  color:rgba(250,249,246,.82);
+  font-size:12px;
 }
+
+.filter-button svg {
+  width:15px;
+  height:15px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.6;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+/* FILTER DROPDOWN — INTENTIONAL CARD EXCEPTION */
+
+.filter-panel {
+  display:none;
+  position:absolute;
+  z-index:10;
+  top:51px;
+  right:0;
+  width:min(270px,calc(100vw - 48px));
+  padding:16px;
+  border:1px solid rgba(250,249,246,.14);
+  border-radius:9px;
+  background:#202327;
+  box-shadow:0 14px 38px rgba(0,0,0,.42);
+}
+
+.filter-panel.open { display:block; }
+
+.filter-title {
+  margin-bottom:15px;
+  color:var(--ascend-white);
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:.01em;
+}
+
+.filter-options {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+}
+
+/* INDIVIDUAL BODY-PART TILES */
+
+.filter-option {
+  min-height:43px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:0 10px;
+  border:1px solid rgba(250,249,246,.12);
+  border-radius:6px;
+  background:rgba(250,249,246,.045);
+  color:rgba(250,249,246,.82);
+  font-size:12px;
+  font-weight:500;
+  cursor:pointer;
+  transition:
+    background .18s ease,
+    border-color .18s ease,
+    color .18s ease;
+}
+
+.filter-option input {
+  width:14px;
+  height:14px;
+  flex:0 0 14px;
+  margin:0;
+  accent-color:var(--ascend-white);
+  cursor:pointer;
+}
+
+/* Selected tile */
+
+.filter-option:has(input:checked) {
+  background:var(--ascend-white);
+  border-color:var(--ascend-white);
+  color:var(--ascend-background);
+  font-weight:600;
+}
+
+.filter-option:has(input:checked) input {
+  accent-color:var(--ascend-background);
+}
+
+.filter-actions {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-top:17px;
+  padding-top:13px;
+  border-top:1px solid var(--line);
+}
+
+.clear-filter {
+  border:0;
+  background:none;
+  color:var(--muted);
+  font-size:11px;
+  padding:8px 0;
+}
+
+.apply-filter {
+  padding:8px 16px;
+  border:0;
+  border-radius:5px;
+  background:var(--ascend-white);
+  color:var(--ascend-background);
+  font-size:11px;
+  font-weight:700;
+}
+
+.apply-filter:active { transform:scale(.97); }
+
+/* EXERCISE RESULTS */
+
+.exercise-results {
+  display:none;
+  max-height:220px;
+  overflow-y:auto;
+  margin-top:12px;
+  border-top:1px solid var(--line);
+  scrollbar-width:thin;
+  scrollbar-color:rgba(250,249,246,.22) transparent;
+}
+
+.exercise-results.visible { display:block; }
+
+.exercise-row {
+  min-height:53px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:9px 3px;
+  border-bottom:1px solid rgba(250,249,246,.075);
+}
+
+.exercise-name {
+  color:var(--ascend-text-primary);
+  font-size:13px;
+  font-weight:500;
+}
+
+.exercise-category {
+  margin-top:3px;
+  color:var(--muted);
+  font-size:10px;
+}
+
+.exercise-add {
+  width:28px;
+  height:28px;
+  flex:0 0 28px;
+  border:1px solid rgba(250,249,246,.22);
+  border-radius:5px;
+  background:transparent;
+  color:var(--ascend-white);
+  font-size:17px;
+  line-height:1;
+}
+
+.empty-results {
+  padding:18px 3px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* CALENDAR — FLAT LAYOUT */
+
+.calendar-section { margin-top:35px; }
+
 .calendar-card {
   padding:0;
   border:0;
   border-radius:0;
   background:transparent;
 }
+
+.calendar-top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:19px;
+}
+
+.month-label {
+  color:var(--ascend-text-primary);
+  font-size:16px;
+  font-weight:600;
+  letter-spacing:-.01em;
+}
+
+.month-controls {
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+
+.month-controls button {
+  width:30px;
+  height:30px;
+  display:grid;
+  place-items:center;
+  border:0;
+  border-radius:5px;
+  background:rgba(250,249,246,.055);
+  color:rgba(250,249,246,.75);
+  font-size:18px;
+}
+
+.weekdays,.calendar-grid {
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:5px;
+}
+
+.weekdays { margin-bottom:8px; }
+
+.weekdays span {
+  text-align:center;
+  color:rgba(250,249,246,.38);
+  font-size:10px;
+  font-weight:600;
+  text-transform:uppercase;
+}
+
+.calendar-grid { row-gap:6px; }
+
+.calendar-day {
+  position:relative;
+  width:100%;
+  height:43px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  border:0;
+  border-radius:5px;
+  background:transparent;
+  color:rgba(250,249,246,.68);
+  font-size:12px;
+  font-weight:500;
+}
+
+.calendar-day.outside { visibility:hidden; }
+.calendar-day.past { color:rgba(250,249,246,.28); }
+
+.calendar-day.today:not(.selected) .day-number {
+  color:var(--ascend-white);
+  text-decoration:underline;
+  text-underline-offset:4px;
+  text-decoration-color:rgba(250,249,246,.5);
+}
+
+.calendar-day.selected {
+  background:var(--ascend-white);
+  color:var(--ascend-background);
+  font-weight:700;
+}
+
+.calendar-day .schedule-plus {
+  position:absolute;
+  top:3px;
+  right:5px;
+  display:grid;
+  place-items:center;
+  width:13px;
+  height:13px;
+  color:var(--ascend-background);
+  font-size:14px;
+  font-weight:700;
+  line-height:1;
+}
+
+.planned-dot {
+  width:4px;
+  height:4px;
+  border-radius:50%;
+  background:currentColor;
+}
+
 .selected-date {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:18px;
   padding:0;
   border:0;
   border-radius:0;
   background:transparent;
 }
+
+.selected-date-label {
+  color:var(--muted);
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+}
+
+.selected-date-value {
+  margin-top:4px;
+  color:var(--ascend-text-primary);
+  font-size:14px;
+  font-weight:600;
+}
+
+.date-status {
+  color:var(--muted);
+  font-size:10px;
+  text-align:right;
+}
+
+.schedule-button {
+  width:100%;
+  min-height:48px;
+  margin-top:13px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  border:0;
+  border-radius:6px;
+  background:var(--ascend-white);
+  color:var(--ascend-background);
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.01em;
+  box-shadow:var(--ascend-glow);
+}
+
+.schedule-button:active { transform:scale(.99); }
+
+.schedule-button svg {
+  width:16px;
+  height:16px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2;
+  stroke-linecap:round;
+}
+
+.schedule-button.hidden { display:none; }
+
 .past-message {
+  display:none;
+  margin-top:13px;
   padding:0;
   border-radius:0;
   background:transparent;
+  color:var(--muted);
+  font-size:11px;
+  text-align:center;
+  line-height:1.5;
 }
+
+.past-message.visible { display:block; }
+
+/* CURRENT BUILD NOTICE */
+
+.notice-backdrop {
+  display:none;
+  position:fixed;
+  z-index:30;
+  inset:0;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  background:rgba(0,0,0,.65);
+}
+
+.notice-backdrop.open { display:flex; }
+
 .notice {
+  width:100%;
+  max-width:340px;
   padding:0;
   border:0;
   border-radius:0;
   background:transparent;
   box-shadow:none;
 }
+
+.notice h3 {
+  color:var(--ascend-text-primary);
+  font-size:19px;
+  font-weight:600;
+}
+
+.notice p {
+  margin-top:9px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+}
+
+.notice-date {
+  color:var(--ascend-white);
+  font-weight:600;
+}
+
+.notice-close {
+  width:100%;
+  height:40px;
+  margin-top:18px;
+  border:0;
+  border-radius:5px;
+  background:var(--ascend-white);
+  color:var(--ascend-background);
+  font-size:12px;
+  font-weight:700;
+}
+
+/* SMALL SCREENS */
+
+@media (max-width:360px) {
+  .app {
+    padding-left:19px;
+    padding-right:19px;
+  }
+
+  .weekdays,.calendar-grid { gap:3px; }
+
+  .filter-button { min-width:76px; }
+
+  .filter-panel {
+    width:min(270px,calc(100vw - 38px));
+  }
+
+  .filter-option {
+    padding:0 8px;
+    font-size:11px;
+  }
+}
 </style>
 </head>
+
 <body>
 <main class="app">
+
   <header class="header">
     <div class="ascend-wordmark" aria-label="ASCEND">
-      <span class="ascend-letter">A</span><span class="ascend-letter">S</span><span class="ascend-letter">C</span>
+      <span class="ascend-letter">A</span>
+      <span class="ascend-letter">S</span>
+      <span class="ascend-letter">C</span>
       <span class="ascend-e"><span></span><span></span><span></span></span>
-      <span class="ascend-letter">N</span><span class="ascend-letter">D</span>
+      <span class="ascend-letter">N</span>
+      <span class="ascend-letter">D</span>
     </div>
+
     <div class="header-actions">
       <button type="button" id="headerSearch" aria-label="Focus exercise search">
-        <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+        <svg viewBox="0 0 24 24">
+          <circle cx="10.8" cy="10.8" r="6.8"></circle>
+          <path d="m16 16 4.5 4.5"></path>
+        </svg>
       </button>
+
       <button type="button" id="headerMenu" aria-label="Open filters">
-        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        <svg viewBox="0 0 24 24">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
       </button>
     </div>
   </header>
@@ -254,22 +745,30 @@ button { font-weight: var(--font-semibold); cursor: pointer; }
 
   <section class="section">
     <div class="section-heading">
-      <h2>Workout Browser</h2>
+      <h2>Exercise Library</h2>
       <span class="technical-label">Exercise library</span>
     </div>
 
     <div class="browser-toolbar">
       <label class="search-box">
-        <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+        <svg viewBox="0 0 24 24">
+          <circle cx="10.8" cy="10.8" r="6.8"></circle>
+          <path d="m16 16 4.5 4.5"></path>
+        </svg>
         <input id="exerciseSearch" type="search" placeholder="Search exercises..." autocomplete="off" aria-label="Search exercises">
       </label>
+
       <div class="filter-wrap">
         <button class="filter-button" id="filterToggle" type="button" aria-expanded="false">
-          <svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10m-7 6h4"></path></svg>
+          <svg viewBox="0 0 24 24">
+            <path d="M4 6h16M7 12h10m-7 6h4"></path>
+          </svg>
           Filters <span id="filterCount"></span>
         </button>
+
         <div class="filter-panel" id="filterPanel">
           <div class="filter-title">Exercise categories</div>
+
           <div class="filter-options" id="filterOptions">
             <label class="filter-option"><input type="checkbox" value="Chest"> Chest</label>
             <label class="filter-option"><input type="checkbox" value="Back"> Back</label>
@@ -278,6 +777,7 @@ button { font-weight: var(--font-semibold); cursor: pointer; }
             <label class="filter-option"><input type="checkbox" value="Legs"> Legs</label>
             <label class="filter-option"><input type="checkbox" value="Core"> Core</label>
           </div>
+
           <div class="filter-actions">
             <button class="clear-filter" id="clearFilters" type="button">Clear filters</button>
             <button class="apply-filter" id="applyFilters" type="button">Apply</button>
@@ -285,34 +785,52 @@ button { font-weight: var(--font-semibold); cursor: pointer; }
         </div>
       </div>
     </div>
+
     <div class="exercise-results" id="exerciseResults" aria-live="polite"></div>
   </section>
 
   <section class="section calendar-section">
     <div class="section-heading">
-      <h2>Workout Calendar</h2>
+      <h2>Training Calendar</h2>
       <span class="technical-label">Schedule</span>
     </div>
+
     <div class="calendar-card">
       <div class="calendar-top">
         <div class="month-label" id="monthLabel"></div>
+
         <div class="month-controls">
           <button type="button" id="previousMonth" aria-label="Previous month">‹</button>
           <button type="button" id="nextMonth" aria-label="Next month">›</button>
         </div>
       </div>
-      <div class="weekdays"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+
+      <div class="weekdays">
+        <span>Mon</span><span>Tue</span><span>Wed</span>
+        <span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+      </div>
+
       <div class="calendar-grid" id="calendarGrid"></div>
     </div>
+
     <div class="selected-date">
-      <div><div class="selected-date-label">Selected date</div><div class="selected-date-value" id="selectedDateValue"></div></div>
+      <div>
+        <div class="selected-date-label">Selected date</div>
+        <div class="selected-date-value" id="selectedDateValue"></div>
+      </div>
       <div class="date-status" id="dateStatus"></div>
     </div>
+
     <button class="schedule-button" id="scheduleButton" type="button">
-      <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
+      <svg viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14"></path>
+      </svg>
       Schedule Workout
     </button>
-    <div class="past-message" id="pastMessage">Past dates are available for review only.</div>
+
+    <div class="past-message" id="pastMessage">
+      Past dates are available for review only.
+    </div>
   </section>
 </main>
 
@@ -326,134 +844,355 @@ button { font-weight: var(--font-semibold); cursor: pointer; }
 </div>
 
 <script>
-/* DATE SETUP — device-local date */
-function dateOnly(date) { return new Date(date.getFullYear(), date.getMonth(), date.getDate()); }
+/* DATE SETUP — DEVICE-LOCAL DATE */
+
+function dateOnly(date) {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+}
+
 const TODAY = dateOnly(new Date());
 let selectedDate = new Date(TODAY);
 let displayedMonth = new Date(TODAY.getFullYear(), TODAY.getMonth(), 1);
 const plannedDates = new Set();
+
 function dateKey(date) {
   return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
 }
+
 function isPastDate(date) { return dateOnly(date) < TODAY; }
 function isToday(date) { return dateKey(date) === dateKey(TODAY); }
 function isFutureDate(date) { return dateOnly(date) > TODAY; }
 
 /* CALENDAR */
+
 const calendarGrid = document.getElementById('calendarGrid');
 const monthLabel = document.getElementById('monthLabel');
 const selectedDateValue = document.getElementById('selectedDateValue');
 const dateStatus = document.getElementById('dateStatus');
 const scheduleButton = document.getElementById('scheduleButton');
 const pastMessage = document.getElementById('pastMessage');
+
 function renderCalendar() {
   calendarGrid.innerHTML = '';
+
   const year = displayedMonth.getFullYear();
   const month = displayedMonth.getMonth();
-  monthLabel.textContent = displayedMonth.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+
+  monthLabel.textContent = displayedMonth.toLocaleDateString(undefined,{
+    month:'long',
+    year:'numeric'
+  });
+
   const mondayOffset = (new Date(year,month,1).getDay()+6)%7;
   const daysInMonth = new Date(year,month+1,0).getDate();
+
   for (let i=0;i<mondayOffset;i++) {
-    const blank = document.createElement('div'); blank.className='calendar-day outside'; calendarGrid.appendChild(blank);
+    const blank = document.createElement('div');
+    blank.className='calendar-day outside';
+    calendarGrid.appendChild(blank);
   }
+
   for (let day=1;day<=daysInMonth;day++) {
     const date = new Date(year,month,day);
     const key = dateKey(date);
-    const past = isPastDate(date), today = isToday(date), future = isFutureDate(date);
-    const selected = key === dateKey(selectedDate), hasPlan = plannedDates.has(key);
+
+    const past = isPastDate(date);
+    const today = isToday(date);
+    const future = isFutureDate(date);
+    const selected = key === dateKey(selectedDate);
+    const hasPlan = plannedDates.has(key);
+
     const button = document.createElement('button');
-    button.type='button'; button.className='calendar-day';
+    button.type='button';
+    button.className='calendar-day';
+
     if (past) button.classList.add('past');
     if (today) button.classList.add('today');
     if (selected) button.classList.add('selected');
-    const number = document.createElement('span'); number.className='day-number'; number.textContent=day; button.appendChild(number);
+
+    const number = document.createElement('span');
+    number.className='day-number';
+    number.textContent=day;
+    button.appendChild(number);
+
     if (selected && future && !hasPlan) {
-      const plus=document.createElement('span'); plus.className='schedule-plus'; plus.setAttribute('aria-hidden','true'); plus.textContent='+'; button.appendChild(plus);
+      const plus=document.createElement('span');
+      plus.className='schedule-plus';
+      plus.setAttribute('aria-hidden','true');
+      plus.textContent='+';
+      button.appendChild(plus);
     }
-    if (hasPlan) { const dot=document.createElement('span'); dot.className='planned-dot'; button.appendChild(dot); }
-    button.addEventListener('click',()=>{ selectedDate=new Date(date); renderCalendar(); updateSelectedDate(); });
+
+    if (hasPlan) {
+      const dot=document.createElement('span');
+      dot.className='planned-dot';
+      button.appendChild(dot);
+    }
+
+    button.addEventListener('click',()=>{
+      selectedDate=new Date(date);
+      renderCalendar();
+      updateSelectedDate();
+    });
+
     calendarGrid.appendChild(button);
   }
 }
+
 function updateSelectedDate() {
-  selectedDateValue.textContent=selectedDate.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  selectedDateValue.textContent=selectedDate.toLocaleDateString(undefined,{
+    weekday:'long',
+    month:'long',
+    day:'numeric',
+    year:'numeric'
+  });
+
   if (isPastDate(selectedDate)) {
-    dateStatus.textContent='Review only'; scheduleButton.classList.add('hidden'); pastMessage.classList.add('visible');
+    dateStatus.textContent='Review only';
+    scheduleButton.classList.add('hidden');
+    pastMessage.classList.add('visible');
   } else {
-    dateStatus.textContent=isToday(selectedDate)?'Today':'Available'; scheduleButton.classList.remove('hidden'); pastMessage.classList.remove('visible');
+    dateStatus.textContent=isToday(selectedDate)?'Today':'Available';
+    scheduleButton.classList.remove('hidden');
+    pastMessage.classList.remove('visible');
   }
 }
-document.getElementById('previousMonth').addEventListener('click',()=>{ displayedMonth=new Date(displayedMonth.getFullYear(),displayedMonth.getMonth()-1,1); renderCalendar(); });
-document.getElementById('nextMonth').addEventListener('click',()=>{ displayedMonth=new Date(displayedMonth.getFullYear(),displayedMonth.getMonth()+1,1); renderCalendar(); });
 
-/* SCHEDULE ACTION — placeholder until workout setup is built */
+document.getElementById('previousMonth').addEventListener('click',()=>{
+  displayedMonth=new Date(
+    displayedMonth.getFullYear(),
+    displayedMonth.getMonth()-1,
+    1
+  );
+  renderCalendar();
+});
+
+document.getElementById('nextMonth').addEventListener('click',()=>{
+  displayedMonth=new Date(
+    displayedMonth.getFullYear(),
+    displayedMonth.getMonth()+1,
+    1
+  );
+  renderCalendar();
+});
+
+/* SCHEDULE ACTION — PLACEHOLDER */
+
 const scheduleNotice=document.getElementById('scheduleNotice');
 const noticeDate=document.getElementById('noticeDate');
+
 function scheduleWorkout() {
   if (isPastDate(selectedDate)) return;
-  noticeDate.textContent=selectedDate.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+
+  noticeDate.textContent=selectedDate.toLocaleDateString(undefined,{
+    weekday:'long',
+    month:'long',
+    day:'numeric',
+    year:'numeric'
+  });
+
   scheduleNotice.classList.add('open');
 }
+
 scheduleButton.addEventListener('click',scheduleWorkout);
-document.getElementById('closeNotice').addEventListener('click',()=>scheduleNotice.classList.remove('open'));
-scheduleNotice.addEventListener('click',event=>{ if(event.target===scheduleNotice) scheduleNotice.classList.remove('open'); });
+
+document.getElementById('closeNotice').addEventListener('click',()=>{
+  scheduleNotice.classList.remove('open');
+});
+
+scheduleNotice.addEventListener('click',event=>{
+  if(event.target===scheduleNotice) {
+    scheduleNotice.classList.remove('open');
+  }
+});
 
 /* WORKOUT BROWSER */
+
 const exercises=[
-  {name:'Bench Press',category:'Chest'},{name:'Incline Dumbbell Press',category:'Chest'},{name:'Chest Fly',category:'Chest'},{name:'Push-Up',category:'Chest'},
-  {name:'Lat Pulldown',category:'Back'},{name:'Seated Cable Row',category:'Back'},{name:'Pull-Up',category:'Back'},{name:'Barbell Row',category:'Back'},
-  {name:'Shoulder Press',category:'Shoulders'},{name:'Lateral Raise',category:'Shoulders'},{name:'Front Raise',category:'Shoulders'},
-  {name:'Bicep Curl',category:'Arms'},{name:'Hammer Curl',category:'Arms'},{name:'Tricep Pushdown',category:'Arms'},{name:'Tricep Extension',category:'Arms'},
-  {name:'Squat',category:'Legs'},{name:'Leg Press',category:'Legs'},{name:'Romanian Deadlift',category:'Legs'},{name:'Leg Curl',category:'Legs'},
-  {name:'Plank',category:'Core'},{name:'Crunch',category:'Core'},{name:'Hanging Leg Raise',category:'Core'}
+  {name:'Bench Press',category:'Chest'},
+  {name:'Incline Dumbbell Press',category:'Chest'},
+  {name:'Chest Fly',category:'Chest'},
+  {name:'Push-Up',category:'Chest'},
+
+  {name:'Lat Pulldown',category:'Back'},
+  {name:'Seated Cable Row',category:'Back'},
+  {name:'Pull-Up',category:'Back'},
+  {name:'Barbell Row',category:'Back'},
+
+  {name:'Shoulder Press',category:'Shoulders'},
+  {name:'Lateral Raise',category:'Shoulders'},
+  {name:'Front Raise',category:'Shoulders'},
+
+  {name:'Bicep Curl',category:'Arms'},
+  {name:'Hammer Curl',category:'Arms'},
+  {name:'Tricep Pushdown',category:'Arms'},
+  {name:'Tricep Extension',category:'Arms'},
+
+  {name:'Squat',category:'Legs'},
+  {name:'Leg Press',category:'Legs'},
+  {name:'Romanian Deadlift',category:'Legs'},
+  {name:'Leg Curl',category:'Legs'},
+
+  {name:'Plank',category:'Core'},
+  {name:'Crunch',category:'Core'},
+  {name:'Hanging Leg Raise',category:'Core'}
 ];
+
 const exerciseSearch=document.getElementById('exerciseSearch');
 const exerciseResults=document.getElementById('exerciseResults');
+
 let appliedFilters=[];
+
 function renderExercises() {
   const query=exerciseSearch.value.trim().toLowerCase();
-  if(!query){ exerciseResults.classList.remove('visible'); exerciseResults.innerHTML=''; return; }
+
+  if(!query) {
+    exerciseResults.classList.remove('visible');
+    exerciseResults.innerHTML='';
+    return;
+  }
+
   const matches=exercises.filter(exercise=>{
-    const textMatch=exercise.name.toLowerCase().includes(query)||exercise.category.toLowerCase().includes(query);
-    return textMatch&&(appliedFilters.length===0||appliedFilters.includes(exercise.category));
+    const textMatch=
+      exercise.name.toLowerCase().includes(query) ||
+      exercise.category.toLowerCase().includes(query);
+
+    return textMatch &&
+      (appliedFilters.length===0 ||
+       appliedFilters.includes(exercise.category));
   });
-  exerciseResults.classList.add('visible'); exerciseResults.innerHTML='';
-  if(!matches.length){ exerciseResults.innerHTML='<div class="empty-results">No exercises found.</div>'; return; }
+
+  exerciseResults.classList.add('visible');
+  exerciseResults.innerHTML='';
+
+  if(!matches.length) {
+    exerciseResults.innerHTML='<div class="empty-results">No exercises found.</div>';
+    return;
+  }
+
   matches.forEach(exercise=>{
-    const row=document.createElement('div'); row.className='exercise-row';
+    const row=document.createElement('div');
+    row.className='exercise-row';
+
     const info=document.createElement('div');
-    const name=document.createElement('div'); name.className='exercise-name'; name.textContent=exercise.name;
-    const category=document.createElement('div'); category.className='exercise-category'; category.textContent=exercise.category;
+
+    const name=document.createElement('div');
+    name.className='exercise-name';
+    name.textContent=exercise.name;
+
+    const category=document.createElement('div');
+    category.className='exercise-category';
+    category.textContent=exercise.category;
+
     info.append(name,category);
-    const add=document.createElement('button'); add.type='button'; add.className='exercise-add'; add.textContent='+'; add.setAttribute('aria-label',`Select ${exercise.name}`);
-    add.addEventListener('click',()=>{add.textContent='✓';add.setAttribute('aria-label',`${exercise.name} selected`);});
-    row.append(info,add); exerciseResults.appendChild(row);
+
+    const add=document.createElement('button');
+    add.type='button';
+    add.className='exercise-add';
+    add.textContent='+';
+    add.setAttribute('aria-label',`Select ${exercise.name}`);
+
+    add.addEventListener('click',()=>{
+      add.textContent='✓';
+      add.setAttribute('aria-label',`${exercise.name} selected`);
+    });
+
+    row.append(info,add);
+    exerciseResults.appendChild(row);
   });
 }
+
 exerciseSearch.addEventListener('input',renderExercises);
 
 /* FILTER DROPDOWN */
+
 const filterToggle=document.getElementById('filterToggle');
 const filterPanel=document.getElementById('filterPanel');
 const filterCount=document.getElementById('filterCount');
-const filterCheckboxes=[...document.querySelectorAll('#filterOptions input')];
+
+const filterCheckboxes=[
+  ...document.querySelectorAll('#filterOptions input')
+];
+
 let draftFilters=[];
-function syncDraftFilters(){filterCheckboxes.forEach(input=>input.checked=draftFilters.includes(input.value));}
-function updateFilterCount(){filterCount.textContent=appliedFilters.length?`(${appliedFilters.length})`:'';}
-function openFilters(){draftFilters=[...appliedFilters];syncDraftFilters();filterPanel.classList.add('open');filterToggle.setAttribute('aria-expanded','true');}
-function closeFilters(){filterPanel.classList.remove('open');filterToggle.setAttribute('aria-expanded','false');}
-filterToggle.addEventListener('click',()=>filterPanel.classList.contains('open')?closeFilters():openFilters());
-document.getElementById('headerSearch').addEventListener('click',()=>exerciseSearch.focus());
-document.getElementById('headerMenu').addEventListener('click',()=>{openFilters();});
-document.getElementById('clearFilters').addEventListener('click',()=>{draftFilters=[];syncDraftFilters();});
-filterCheckboxes.forEach(input=>input.addEventListener('change',()=>{draftFilters=filterCheckboxes.filter(item=>item.checked).map(item=>item.value);}));
-document.getElementById('applyFilters').addEventListener('click',()=>{appliedFilters=filterCheckboxes.filter(input=>input.checked).map(input=>input.value);updateFilterCount();closeFilters();renderExercises();});
-document.addEventListener('click',event=>{if(!filterPanel.contains(event.target)&&!filterToggle.contains(event.target)&&!document.getElementById('headerMenu').contains(event.target))closeFilters();});
+
+function syncDraftFilters() {
+  filterCheckboxes.forEach(input=>{
+    input.checked=draftFilters.includes(input.value);
+  });
+}
+
+function updateFilterCount() {
+  filterCount.textContent=appliedFilters.length
+    ? `(${appliedFilters.length})`
+    : '';
+}
+
+function openFilters() {
+  draftFilters=[...appliedFilters];
+  syncDraftFilters();
+  filterPanel.classList.add('open');
+  filterToggle.setAttribute('aria-expanded','true');
+}
+
+function closeFilters() {
+  filterPanel.classList.remove('open');
+  filterToggle.setAttribute('aria-expanded','false');
+}
+
+filterToggle.addEventListener('click',()=>{
+  filterPanel.classList.contains('open')
+    ? closeFilters()
+    : openFilters();
+});
+
+document.getElementById('headerSearch').addEventListener('click',()=>{
+  exerciseSearch.focus();
+});
+
+document.getElementById('headerMenu').addEventListener('click',()=>{
+  openFilters();
+});
+
+document.getElementById('clearFilters').addEventListener('click',()=>{
+  draftFilters=[];
+  syncDraftFilters();
+});
+
+filterCheckboxes.forEach(input=>{
+  input.addEventListener('change',()=>{
+    draftFilters=filterCheckboxes
+      .filter(item=>item.checked)
+      .map(item=>item.value);
+  });
+});
+
+document.getElementById('applyFilters').addEventListener('click',()=>{
+  appliedFilters=filterCheckboxes
+    .filter(input=>input.checked)
+    .map(input=>input.value);
+
+  updateFilterCount();
+  closeFilters();
+  renderExercises();
+});
+
+document.addEventListener('click',event=>{
+  if(
+    !filterPanel.contains(event.target) &&
+    !filterToggle.contains(event.target) &&
+    !document.getElementById('headerMenu').contains(event.target)
+  ) {
+    closeFilters();
+  }
+});
 
 /* INITIAL STATE */
+
 renderCalendar();
 updateSelectedDate();
 updateFilterCount();
+
 </script>
 </body>
 </html>
