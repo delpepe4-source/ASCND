@@ -1,5 +1,19 @@
 import React, { useEffect, useRef, useState } from "react";
 
+/* CALENDAR EVENTS */
+
+const CALENDAR_EVENTS = {
+  "2027-01-01": "New Year's Day",
+};
+
+function getDateKey(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+}
+
 function createCalendarDates() {
   const today = new Date();
 
@@ -23,7 +37,7 @@ export default function CalendarStrip() {
 
   const today = dates[7];
 
-  const [selectedDate, setSelectedDate] = useState(today);
+  const [activeEventDate, setActiveEventDate] = useState(null);
 
   const stripRef = useRef(null);
   const todayRef = useRef(null);
@@ -52,6 +66,10 @@ export default function CalendarStrip() {
     };
   }, []);
 
+  const activeEventTitle = activeEventDate
+    ? CALENDAR_EVENTS[activeEventDate]
+    : "";
+
   return (
     <section className="calendar-section">
       <div
@@ -61,9 +79,8 @@ export default function CalendarStrip() {
       >
         {dates.map((date, index) => {
           const isToday = index === 7;
-
-          const isSelected =
-            date.toDateString() === selectedDate.toDateString();
+          const dateKey = getDateKey(date);
+          const eventTitle = CALENDAR_EVENTS[dateKey];
 
           const weekday = new Intl.DateTimeFormat("en-US", {
             weekday: "short",
@@ -77,18 +94,17 @@ export default function CalendarStrip() {
           }).format(date);
 
           return (
-            <button
-              key={date.toISOString()}
+            <div
+              key={dateKey}
               ref={isToday ? todayRef : null}
-              type="button"
-              className={`calendar-day ${
-                isSelected ? "selected" : ""
-              }`}
+              className="calendar-day"
+              role="group"
               aria-label={accessibleDate}
-              aria-pressed={isSelected}
-              onClick={() => setSelectedDate(date)}
             >
-              <span className="day-circle">
+              <div
+                className={`day-circle ${isToday ? "today" : ""}`}
+                aria-current={isToday ? "date" : undefined}
+              >
                 <span className="weekday">
                   {weekday}
                 </span>
@@ -96,11 +112,33 @@ export default function CalendarStrip() {
                 <span className="calendar-date">
                   {date.getDate()}
                 </span>
-              </span>
-            </button>
+              </div>
+
+              {eventTitle ? (
+                <button
+                  type="button"
+                  className="calendar-event-trigger"
+                  aria-label={`Show event: ${eventTitle}`}
+                  aria-expanded={activeEventDate === dateKey}
+                  onClick={() =>
+                    setActiveEventDate(
+                      activeEventDate === dateKey ? null : dateKey
+                    )
+                  }
+                >
+                  <span className="calendar-event-dot" />
+                </button>
+              ) : (
+                <span className="calendar-event-spacer" />
+              )}
+            </div>
           );
         })}
       </div>
+
+      <p className="calendar-event-title" aria-live="polite">
+        {activeEventTitle}
+      </p>
     </section>
   );
 }
