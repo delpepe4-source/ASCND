@@ -1,1 +1,796 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASCEND — Fitness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================
+   APPROVED SOURCE: background(1).css
+   ========================================= */
+:root {
+  --ascend-background: #17191C;
+}
+
+body {
+  background-color: var(--ascend-background);
+  color: #F5F6F8;
+  min-height: 100vh;
+  position: relative;
+  isolation: isolate;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.20'/%3E%3C/svg%3E");
+  opacity: 0.20;
+}
+
+#root, #app, .app {
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================================
+   APPROVED SOURCE: Typographyluminous.css
+   ========================================= */
+:root {
+  --font-primary: 'Barlow', sans-serif;
+  --font-regular: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+  --font-extrabold: 800;
+
+  --ascend-text-primary: #FAF9F6;
+  --ascend-text-glow:
+    0 0 4px rgba(250, 249, 246, 0.18),
+    0 0 9px rgba(255, 255, 255, 0.07);
+}
+
+body {
+  font-family: var(--font-primary);
+  font-weight: var(--font-regular);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--ascend-text-primary);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-primary);
+  font-weight: var(--font-bold);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: var(--font-bold);
+}
+
+h2, h3 {
+  font-weight: var(--font-semibold);
+}
+
+p {
+  font-size: 0.95rem;
+  font-weight: var(--font-regular);
+  line-height: 1.6;
+}
+
+label, button, input, select, textarea {
+  font-family: var(--font-primary);
+}
+
+button { font-weight: var(--font-semibold); }
+
+.technical-label {
+  font-size: 0.7rem;
+  font-weight: var(--font-semibold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.metric-value {
+  font-size: 1.5rem;
+  font-weight: var(--font-semibold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.text-muted {
+  font-weight: var(--font-regular);
+  opacity: 0.65;
+}
+
+.luminous-white {
+  color: var(--ascend-text-primary);
+  text-shadow: var(--ascend-text-glow);
+}
+
+/* =========================================
+   APPROVED SOURCE: Brand.css
+   ========================================= */
+:root {
+  --ascend-white: #FAF9F6;
+  --ascend-glow:
+    0 0 4px rgba(250, 249, 246, .18),
+    0 0 9px rgba(255, 255, 255, .07);
+}
+
+.ascend-wordmark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.045em;
+  font-family: 'Barlow', sans-serif;
+  font-size: 72px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--ascend-white);
+  text-shadow: var(--ascend-glow);
+  white-space: nowrap;
+}
+
+.ascend-letter { display: block; }
+
+.ascend-e {
+  width: 0.66em;
+  height: 0.69em;
+  flex: 0 0 0.66em;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.025em 0;
+}
+
+.ascend-e span {
+  display: block;
+  width: 100%;
+  height: 0.105em;
+  min-height: 4px;
+  background: var(--ascend-white);
+  box-shadow: var(--ascend-glow);
+  clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%);
+}
+
+@media (max-width: 480px) {
+  .ascend-wordmark { font-size: 48px; }
+}
+
+/* =========================================
+   FITNESS PAGE LAYOUT
+   ========================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.app {
+  width: 100%;
+  min-height: 100vh;
+  padding: 0 24px 110px;
+}
+
+/* HEADER */
+.header {
+  height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header .ascend-wordmark {
+  font-size: 21.87px;
+  flex: 0 0 auto;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  color: rgba(250,249,246,.8);
+}
+
+.header-actions button {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  display: grid;
+  place-items: center;
+}
+
+.header-actions svg {
+  width: 19px;
+  height: 19px;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* PAGE TITLE — MATCHES HOME WELCOME HEADING */
+.page-title {
+  margin-top: 23px;
+  color: var(--ascend-text-primary);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -.035em;
+  text-shadow: var(--ascend-text-glow);
+}
+
+/* SEARCH + CALENDAR */
+.search-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.search-box {
+  height: 44px;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 13px;
+  background: rgba(250,249,246,.055);
+  border-radius: 7px;
+}
+
+.search-box svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: rgba(250,249,246,.52);
+  stroke-width: 1.6;
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ascend-white);
+  font-size: 13px;
+}
+
+.search-box input::placeholder {
+  color: rgba(250,249,246,.38);
+}
+
+.calendar-button {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 7px;
+  background: rgba(250,249,246,.075);
+  color: rgba(250,249,246,.82);
+}
+
+.calendar-button svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* SECTION HEADINGS — MATCHES HOME TASK HEADING SCALE */
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.section-heading h2 {
+  color: var(--ascend-text-primary);
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -.025em;
+  text-shadow: var(--ascend-text-glow);
+}
+
+.section-action {
+  border: 0;
+  background: none;
+  color: rgba(250,249,246,.48);
+  font-size: 11px;
+}
+
+/* PROGRESS OVERVIEW */
+.progress-section { margin-top: 34px; }
+
+.gauge-wrap {
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.gauge-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.gauge-track {
+  fill: none;
+  stroke: rgba(250,249,246,.10);
+  stroke-width: 2.5;
+}
+
+.gauge-fill {
+  fill: none;
+  stroke: var(--ascend-white);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 72 100;
+  filter: drop-shadow(0 0 3px rgba(250,249,246,.25));
+}
+
+.gauge-value {
+  font-family: var(--font-primary);
+  font-size: 21px;
+  font-weight: 600;
+  fill: var(--ascend-white);
+}
+
+.gauge-caption {
+  font-family: var(--font-primary);
+  font-size: 7px;
+  font-weight: 500;
+  letter-spacing: .09em;
+  fill: rgba(250,249,246,.48);
+}
+
+.gauge-description {
+  margin-top: -5px;
+  color: rgba(250,249,246,.48);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+/* THREE STRENGTH METRICS — TASK BAR VISUAL LANGUAGE */
+.strength-progress {
+  width: 100%;
+  max-width: 290px;
+  margin: 22px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.strength-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.strength-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px;
+}
+
+.strength-label {
+  color: rgba(250,249,246,.9);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.strength-value {
+  color: var(--ascend-muted, rgba(250,249,246,.48));
+  font-size: 10px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.strength-track {
+  width: 100%;
+  height: 5px;
+  background: rgba(250,249,246,.12);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.strength-fill {
+  height: 100%;
+  background: var(--ascend-white);
+  border-radius: 10px;
+}
+
+/* THIS WEEK — APPROVED SMOOTH GRAPH */
+.week-section { margin-top: 38px; }
+
+.graph-wrap {
+  width: 100%;
+  margin-top: 9px;
+}
+
+.graph-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.graph-grid {
+  stroke: rgba(250,249,246,.09);
+  stroke-width: .7;
+  stroke-dasharray: 2 4;
+}
+
+.graph-area { fill: url(#graphFill); }
+
+.graph-line {
+  fill: none;
+  stroke: var(--ascend-white);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.graph-point { fill: var(--ascend-white); }
+
+.graph-labels {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 1px 0;
+  color: rgba(250,249,246,.38);
+  font-size: 10px;
+}
+
+/* ACTIVITY HISTORY */
+.history-section { margin-top: 37px; }
+
+.history-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  margin-top: 17px;
+  padding: 0 5px;
+}
+
+.history-column {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+}
+
+.activity-bar-track {
+  position: relative;
+  width: 12px;
+  height: 120px;
+  flex: 0 0 120px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(250,249,246,.11);
+}
+
+.activity-bar-fill {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  background: var(--ascend-white);
+}
+
+.history-label {
+  color: rgba(250,249,246,.38);
+  font-size: 10px;
+}
+
+/* BOTTOM NAVIGATION */
+.bottom-nav {
+  position: fixed;
+  z-index: 5;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  min-height: 69px;
+  padding: 9px 13px max(9px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: rgba(23,25,28,.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: rgba(250,249,246,.4);
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.nav-item svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav-item.active { color: var(--ascend-white); }
+
+@media (max-width: 360px) {
+  .app {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .strength-progress { gap: 9px; }
+  .strength-label { font-size: 9px; }
+  .activity-bar-track { width: 11px; }
+}
+</style>
+</head>
+
+<body>
+<main class="app">
+
+  <header class="header">
+    <div class="ascend-wordmark" aria-label="ASCEND">
+      <span class="ascend-letter">A</span>
+      <span class="ascend-letter">S</span>
+      <span class="ascend-letter">C</span>
+      <span class="ascend-e"><span></span><span></span><span></span></span>
+      <span class="ascend-letter">N</span>
+      <span class="ascend-letter">D</span>
+    </div>
+
+    <div class="header-actions">
+      <button aria-label="Search">
+        <svg viewBox="0 0 24 24">
+          <circle cx="10.8" cy="10.8" r="6.8"></circle>
+          <path d="m16 16 4.5 4.5"></path>
+        </svg>
+      </button>
+      <button aria-label="Menu">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <h1 class="page-title luminous-white">Fitness</h1>
+
+  <div class="search-row">
+    <label class="search-box">
+      <svg viewBox="0 0 24 24">
+        <circle cx="10.8" cy="10.8" r="6.8"></circle>
+        <path d="m16 16 4.5 4.5"></path>
+      </svg>
+      <input type="search" placeholder="Search workouts or exercises..." aria-label="Search workouts or exercises">
+    </label>
+
+    <button class="calendar-button" id="calendarButton" aria-label="Open workout planner" title="Workout Planner">
+      <svg viewBox="0 0 24 24">
+        <rect x="3.5" y="5" width="17" height="15.5" rx="2"></rect>
+        <path d="M7.5 3v4M16.5 3v4M3.5 9.5h17"></path>
+        <path d="M8 13h2M14 13h2M8 16.5h2"></path>
+      </svg>
+    </button>
+  </div>
+
+  <section class="progress-section">
+    <div class="section-heading">
+      <h2>Progress Overview</h2>
+    </div>
+
+    <div class="gauge-wrap">
+      <svg class="gauge-svg" viewBox="0 0 140 80" role="img" aria-label="Overall fitness progress 72 percent">
+        <path class="gauge-track" pathLength="100" d="M10 70 A60 60 0 0 1 130 70"></path>
+        <path class="gauge-fill" pathLength="100" d="M10 70 A60 60 0 0 1 130 70"></path>
+        <text class="gauge-value" x="70" y="57" text-anchor="middle">72%</text>
+        <text class="gauge-caption" x="70" y="68" text-anchor="middle">OVERALL FITNESS</text>
+      </svg>
+      <p class="gauge-description">Your progress toward your fitness goals</p>
+    </div>
+
+    <div class="strength-progress">
+      <div class="strength-item">
+        <div class="strength-label-row">
+          <span class="strength-label">Weight</span>
+          <span class="strength-value">75%</span>
+        </div>
+        <div class="strength-track">
+          <div class="strength-fill" style="width:75%"></div>
+        </div>
+      </div>
+
+      <div class="strength-item">
+        <div class="strength-label-row">
+          <span class="strength-label">Reps</span>
+          <span class="strength-value">60%</span>
+        </div>
+        <div class="strength-track">
+          <div class="strength-fill" style="width:60%"></div>
+        </div>
+      </div>
+
+      <div class="strength-item">
+        <div class="strength-label-row">
+          <span class="strength-label">Volume</span>
+          <span class="strength-value">82%</span>
+        </div>
+        <div class="strength-track">
+          <div class="strength-fill" style="width:82%"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="week-section">
+    <div class="section-heading">
+      <h2>This Week</h2>
+    </div>
+
+    <div class="graph-wrap">
+      <svg class="graph-svg" viewBox="0 0 320 105" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="graphFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FAF9F6" stop-opacity=".10"/>
+            <stop offset="100%" stop-color="#FAF9F6" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+
+        <line class="graph-grid" x1="0" y1="15" x2="320" y2="15"/>
+        <line class="graph-grid" x1="0" y1="48" x2="320" y2="48"/>
+        <line class="graph-grid" x1="0" y1="82" x2="320" y2="82"/>
+
+        <path class="graph-area" d="
+          M10 83
+          C27 78, 43 72, 60 68
+          S94 55, 110 51
+          S144 58, 160 65
+          S194 51, 210 46
+          S244 34, 260 29
+          S294 18, 310 14
+          L310 92 L10 92 Z
+        "/>
+
+        <path class="graph-line" d="
+          M10 83
+          C27 78, 43 72, 60 68
+          S94 55, 110 51
+          S144 58, 160 65
+          S194 51, 210 46
+          S244 34, 260 29
+          S294 18, 310 14
+        "/>
+
+        <circle class="graph-point" cx="10" cy="83" r="2"/>
+        <circle class="graph-point" cx="60" cy="68" r="2"/>
+        <circle class="graph-point" cx="110" cy="51" r="2"/>
+        <circle class="graph-point" cx="160" cy="65" r="2"/>
+        <circle class="graph-point" cx="210" cy="46" r="2"/>
+        <circle class="graph-point" cx="260" cy="29" r="2"/>
+        <circle class="graph-point" cx="310" cy="14" r="2"/>
+      </svg>
+
+      <div class="graph-labels">
+        <span>Mon</span><span>Tue</span><span>Wed</span>
+        <span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="history-section">
+    <div class="section-heading">
+      <h2>Activity History</h2>
+    </div>
+
+    <div class="history-chart">
+      <div class="history-column">
+        <div class="activity-bar-track"><div class="activity-bar-fill" style="height:38%"></div></div>
+        <span class="history-label">W1</span>
+      </div>
+      <div class="history-column">
+        <div class="activity-bar-track"><div class="activity-bar-fill" style="height:56%"></div></div>
+        <span class="history-label">W2</span>
+      </div>
+      <div class="history-column">
+        <div class="activity-bar-track"><div class="activity-bar-fill" style="height:48%"></div></div>
+        <span class="history-label">W3</span>
+      </div>
+      <div class="history-column">
+        <div class="activity-bar-track"><div class="activity-bar-fill" style="height:76%"></div></div>
+        <span class="history-label">W4</span>
+      </div>
+      <div class="history-column">
+        <div class="activity-bar-track"><div class="activity-bar-fill" style="height:62%"></div></div>
+        <span class="history-label">W5</span>
+      </div>
+      <div class="history-column">
+        <div class="activity-bar-track"><div class="activity-bar-fill" style="height:88%"></div></div>
+        <span class="history-label">W6</span>
+      </div>
+      <div class="history-column">
+        <div class="activity-bar-track"><div class="activity-bar-fill" style="height:69%"></div></div>
+        <span class="history-label">W7</span>
+      </div>
+      <div class="history-column">
+        <div class="activity-bar-track"><div class="activity-bar-fill" style="height:100%"></div></div>
+        <span class="history-label">W8</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<nav class="bottom-nav">
+  <a class="nav-item" href="#">
+    <svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1Z"/></svg>
+    <span>Home</span>
+  </a>
+  <a class="nav-item active" href="#">
+    <svg viewBox="0 0 24 24"><path d="M6 4h12l2 5-3 2-2-2-3 3-3-3-2 2-3-2 2-5Z"/><path d="m9 12-2 8m8-8 2 8M7 20h10"/></svg>
+    <span>Fitness</span>
+  </a>
+  <a class="nav-item" href="#">
+    <svg viewBox="0 0 24 24"><path d="M4 7h16M6 7c0 7 2 12 6 12s6-5 6-12M8 4h8"/></svg>
+    <span>Nourish</span>
+  </a>
+  <a class="nav-item" href="#">
+    <svg viewBox="0 0 24 24"><path d="M12 3v18M17 7c0-2-2-3-5-3S7 5 7 7s2 3 5 4 5 2 5 4-2 3-5 3-5-1-5-3"/></svg>
+    <span>Fortune</span>
+  </a>
+  <a class="nav-item" href="#">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+    <span>Rhythm</span>
+  </a>
+</nav>
+
+<script>
+document.getElementById("calendarButton").addEventListener("click", () => {
+  window.location.href = "workout-planner.html";
+});
+</script>
+
+</body>
+</html>
+
