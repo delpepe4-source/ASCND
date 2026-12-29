@@ -2,31 +2,34 @@
    ASCEND — HOME PAGE
    ========================================================= */
 
-
 .welcome-section {
-  margin-bottom: 0;
   overflow: hidden;
-  transition:
-    opacity 0.6s ease,
-    max-height 0.6s ease,
-    margin 0.6s ease;
-}
-
-.welcome-section.welcome-visible {
-  opacity: 1;
   max-height: 80px;
+  opacity: 1;
   margin-bottom: 24px;
 }
 
 .welcome-section.welcome-hidden {
-  opacity: 0;
-  max-height: 0;
-  margin-bottom: 0;
+  animation: welcomeFadeOut 0.8s ease forwards;
   pointer-events: none;
 }
 
 .welcome-section h1 {
   margin: 0;
+}
+
+@keyframes welcomeFadeOut {
+  from {
+    opacity: 1;
+    max-height: 80px;
+    margin-bottom: 24px;
+  }
+
+  to {
+    opacity: 0;
+    max-height: 0;
+    margin-bottom: 0;
+  }
 }
 
 /* CLOCK */
