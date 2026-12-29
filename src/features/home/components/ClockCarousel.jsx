@@ -1,19 +1,30 @@
-
 import React, { useEffect, useRef, useState } from "react";
 
 import ClockDisplay from "./ClockDisplay.jsx";
 import ClockProgress from "./ClockProgress.jsx";
 import ReminderSlide from "./ReminderSlide.jsx";
 
+function getDateKey(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+}
+
+/* IMPORTANT REMINDERS */
+
 const IMPORTANT_REMINDERS = [
   {
     id: "reminder-1",
+    date: "2026-12-30",
     time: "08:00",
     title: "Review your priorities",
     description: "Keep your attention on what matters today.",
   },
   {
     id: "reminder-2",
+    date: "2026-12-30",
     time: "14:00",
     title: "Stay consistent",
     description: "Small actions build long-term progress.",
@@ -21,26 +32,16 @@ const IMPORTANT_REMINDERS = [
 ];
 
 function getActiveReminders(now) {
-  const currentMinutes =
-    now.getHours() * 60 + now.getMinutes();
+  const today = getDateKey(now);
 
-  return IMPORTANT_REMINDERS.filter((reminder) => {
-    const [hours, minutes] = reminder.time
-      .split(":")
-      .map(Number);
-
-    return currentMinutes >= hours * 60 + minutes;
-  });
+  return IMPORTANT_REMINDERS.filter(
+    (reminder) => reminder.date === today
+  );
 }
 
 export default function ClockCarousel() {
   const [now, setNow] = useState(() => new Date());
-
-  const initialReminders = getActiveReminders(new Date());
-
-  const [activeIndex, setActiveIndex] = useState(
-    initialReminders.length > 0 ? 1 : 0
-  );
+  const [activeIndex, setActiveIndex] = useState(0);
 
   const carouselRef = useRef(null);
   const scrollTimer = useRef(null);
@@ -81,11 +82,10 @@ export default function ClockCarousel() {
 
     if (!carousel) return;
 
-    carousel.scrollLeft =
-      activeIndex * carousel.clientWidth;
+    carousel.scrollLeft = 0;
   }, []);
 
-  /* SCROLL POSITION */
+  /* NAVIGATE BETWEEN SLIDES */
 
   function goToSlide(index) {
     const carousel = carouselRef.current;
@@ -129,7 +129,6 @@ export default function ClockCarousel() {
   return (
     <section className="clock-section">
       <div className="clock-shell">
-
         <ClockProgress now={now} />
 
         <div
@@ -138,7 +137,6 @@ export default function ClockCarousel() {
           onScroll={handleScroll}
         >
           <div className="carousel-track">
-
             {slides.map((slide) => (
               <div
                 className="carousel-slide"
@@ -151,7 +149,6 @@ export default function ClockCarousel() {
                 )}
               </div>
             ))}
-
           </div>
         </div>
 
@@ -178,7 +175,6 @@ export default function ClockCarousel() {
             />
           ))}
         </div>
-
       </div>
     </section>
   );
