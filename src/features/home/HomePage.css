@@ -2,22 +2,31 @@
    ASCEND — HOME PAGE
    ========================================================= */
 
-/* WELCOME */
 
 .welcome-section {
-  margin-top: 23px;
+  margin-bottom: 0;
+  overflow: hidden;
+  transition:
+    opacity 0.6s ease,
+    max-height 0.6s ease,
+    margin 0.6s ease;
+}
+
+.welcome-section.welcome-visible {
+  opacity: 1;
+  max-height: 80px;
+  margin-bottom: 24px;
+}
+
+.welcome-section.welcome-hidden {
+  opacity: 0;
+  max-height: 0;
+  margin-bottom: 0;
+  pointer-events: none;
 }
 
 .welcome-section h1 {
-  color: var(--ascend-text-primary);
-
-  font-size: 32px;
-  font-weight: 600;
-
-  line-height: 1.15;
-  letter-spacing: -0.035em;
-
-  text-shadow: var(--ascend-glow);
+  margin: 0;
 }
 
 /* CLOCK */
