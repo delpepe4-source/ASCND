@@ -269,16 +269,17 @@
 .fitness-workout-button {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   margin-top: 23px;
   padding: 8px 0;
 
-  background: transparent;
+  background: none;
   border: none;
+  box-shadow: none;
 
   color: var(--ascend-white);
   font-family: var(--font-primary);
-  font-size: 15px;
+  font-size: 19px;
   font-weight: 600;
   letter-spacing: 0.01em;
 
@@ -291,6 +292,7 @@
 }
 
 .fitness-workout-play {
-  font-size: 15px;
+  font-size: 23px;
+  line-height: 1;
   color: var(--ascend-white);
 }
