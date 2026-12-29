@@ -11,7 +11,7 @@ import "./FitnessPage.css";
 export default function FitnessPage() {
   return (
     <div className="fitness-page">
-      <h1 className="fitness-title luminous-white">Fitness</h1>
+      <h1 className="fitness-title luminous-white">Start Workout</h1>
 
       <ProgressOverview />
 
