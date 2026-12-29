@@ -55,22 +55,47 @@ const NAV_ITEMS = [
   },
 ];
 
-export default function BottomNavigation() {
+export default function BottomNavigation({
+  activePage,
+  onNavigate,
+}) {
   return (
     <nav className="bottom-nav" aria-label="Main navigation">
-      {NAV_ITEMS.map((item, index) => (
-        <div
-          className={`nav-item ${index === 0 ? "active" : ""}`}
-          key={item.label}
-          aria-current={index === 0 ? "page" : undefined}
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            {item.icon}
-          </svg>
+      {NAV_ITEMS.map((item) => {
+        const isActive = activePage === item.label;
+        const isAvailable = ["Home", "Fitness"].includes(item.label);
 
-          <span>{item.label}</span>
-        </div>
-      ))}
+        return (
+          <div
+            className={`nav-item ${isActive ? "active" : ""}`}
+            key={item.label}
+            role={isAvailable ? "button" : undefined}
+            tabIndex={isAvailable ? 0 : undefined}
+            aria-current={isActive ? "page" : undefined}
+            aria-disabled={!isAvailable}
+            onClick={() => {
+              if (isAvailable) {
+                onNavigate(item.label);
+              }
+            }}
+            onKeyDown={(event) => {
+              if (
+                isAvailable &&
+                (event.key === "Enter" || event.key === " ")
+              ) {
+                event.preventDefault();
+                onNavigate(item.label);
+              }
+            }}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              {item.icon}
+            </svg>
+
+            <span>{item.label}</span>
+          </div>
+        );
+      })}
     </nav>
   );
 }
