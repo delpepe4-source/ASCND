@@ -7,7 +7,7 @@ export default function ProgressOverview() {
   return (
     <section className="fitness-progress-section">
       <div className="fitness-section-heading">
-        <h2>Progress Overview</h2>
+
       </div>
 
       <div className="fitness-gauge-wrap">
