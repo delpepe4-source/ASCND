@@ -1,9 +1,16 @@
+
 import React from "react";
+
 import AppHeader from "./AppHeader.jsx";
 import BottomNavigation from "./BottomNavigation.jsx";
+
 import "./AppLayout.css";
 
-export default function AppLayout({ children }) {
+export default function AppLayout({
+  children,
+  activePage,
+  onNavigate,
+}) {
   return (
     <div className="app-layout">
       <AppHeader />
@@ -12,7 +19,10 @@ export default function AppLayout({ children }) {
         {children}
       </main>
 
-      <BottomNavigation />
+      <BottomNavigation
+        activePage={activePage}
+        onNavigate={onNavigate}
+      />
     </div>
   );
 }
