@@ -284,7 +284,6 @@
 }
 
 /* CALENDAR */
-/* CALENDAR */
 
 .calendar-section {
   width: 100%;
@@ -431,6 +430,7 @@
     flex-basis: 38px;
   }
 }
+
 /* TODAY'S TASK */
 
 .tasks-section {
