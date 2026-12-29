@@ -1,0 +1,266 @@
+
+/* =========================================================
+   ASCEND — OFFICIAL BASE DESIGN SYSTEM
+   Identity: Industrial / Technical / Minimalist
+   Typeface: Barlow
+   Layout: Fixed Viewport / Controlled Scrolling
+   ========================================================= */
+
+
+/* =========================================================
+   01. FONT IMPORT
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap");
+
+
+/* =========================================================
+   02. DESIGN TOKENS
+   ========================================================= */
+
+:root {
+
+  /* Brand Colors */
+
+  --ascend-background: #17191c;
+  --ascend-white: #faf9f6;
+  --ascend-text-primary: #faf9f6;
+
+  /* Brand Glow */
+
+  --ascend-glow:
+    0 0 4px rgba(250, 249, 246, 0.18),
+    0 0 9px rgba(255, 255, 255, 0.07);
+
+  /* Typography */
+
+  --font-primary: "Barlow", sans-serif;
+
+  --font-regular: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+  --font-extrabold: 800;
+
+  /* Heading System */
+
+  --heading-line-height: 1.15;
+  --heading-letter-spacing: -0.025em;
+
+  /* Body System */
+
+  --body-font-size: 0.95rem;
+  --body-line-height: 1.6;
+
+  /* Technical Labels */
+
+  --technical-font-size: 0.7rem;
+  --technical-letter-spacing: 0.12em;
+
+  /* Metrics */
+
+  --metric-font-size: 1.5rem;
+  --metric-letter-spacing: -0.02em;
+
+}
+
+
+/* =========================================================
+   03. GLOBAL RESET
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+
+  margin: 0;
+  padding: 0;
+
+  overflow: hidden;
+}
+
+html {
+  background-color: var(--ascend-background);
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+
+  height: 100vh;
+  height: 100dvh;
+
+  overflow: hidden;
+
+  background-color: var(--ascend-background);
+  color: var(--ascend-text-primary);
+
+  font-family: var(--font-primary);
+  font-weight: var(--font-regular);
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* =========================================================
+   04. FIXED APPLICATION VIEWPORT
+   ========================================================= */
+
+#root,
+#app,
+.app {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   05. BACKGROUND — FINE GRAIN TEXTURE
+   ========================================================= */
+
+body::before {
+  content: "";
+
+  position: fixed;
+  inset: 0;
+
+  z-index: -1;
+  pointer-events: none;
+
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.20'/%3E%3C/svg%3E");
+
+  opacity: 0.2;
+}
+
+
+/* =========================================================
+   06. GLOBAL TYPOGRAPHY
+   ========================================================= */
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-primary);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-primary);
+  font-weight: var(--font-bold);
+
+  line-height: var(--heading-line-height);
+  letter-spacing: var(--heading-letter-spacing);
+
+  color: var(--ascend-text-primary);
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: var(--font-bold);
+}
+
+h2,
+h3 {
+  font-weight: var(--font-semibold);
+}
+
+p {
+  font-size: var(--body-font-size);
+  font-weight: var(--font-regular);
+  line-height: var(--body-line-height);
+}
+
+
+/* =========================================================
+   07. INTERFACE TYPOGRAPHY
+   ========================================================= */
+
+button {
+  font-weight: var(--font-semibold);
+}
+
+.technical-label {
+  font-size: var(--technical-font-size);
+  font-weight: var(--font-semibold);
+
+  letter-spacing: var(--technical-letter-spacing);
+  text-transform: uppercase;
+}
+
+.metric-value {
+  font-size: var(--metric-font-size);
+  font-weight: var(--font-semibold);
+
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--metric-letter-spacing);
+}
+
+.text-muted {
+  font-weight: var(--font-regular);
+  opacity: 0.65;
+}
+
+
+/* =========================================================
+   08. BRAND WHITE & LUMINOUS TEXT
+   ========================================================= */
+
+.luminous-white {
+  color: var(--ascend-white);
+  text-shadow: var(--ascend-glow);
+}
+
+
+/* =========================================================
+   09. CONTROLLED INTERNAL SCROLLING
+   Apply only to explicitly scrollable sections.
+   ========================================================= */
+
+.scrollable-content {
+  min-height: 0;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  overscroll-behavior: contain;
+
+  -webkit-overflow-scrolling: touch;
+}
+
+
+/* =========================================================
+   10. RESPONSIVE FOUNDATION
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+  h1 {
+    font-size: 1.75rem;
+  }
+
+}
+
+
+/* =========================================================
+   END OF ASCEND BASE DESIGN SYSTEM
+   ========================================================= */
