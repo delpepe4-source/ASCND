@@ -1,6 +1,6 @@
 window.ExerciseInstructions = window.ExerciseInstructions || {};
 
-window.ExerciseInstructions.conditioning = {
+window.ExerciseInstructions = {
 
   "ab-wheel-rollout": {
     startingPosition: [
