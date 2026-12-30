@@ -1,0 +1,901 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASCND — Plan your Workout</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#17191C;
+  --white:#FAF9F6;
+  --muted:rgba(250,249,246,.48);
+  --line:rgba(250,249,246,.10);
+  --glow:0 0 4px rgba(250,249,246,.18),0 0 9px rgba(255,255,255,.07);
+  --font:'Barlow',sans-serif;
+}
+
+* { box-sizing:border-box; margin:0; padding:0; }
+
+body {
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--white);
+  font-family:var(--font);
+  -webkit-font-smoothing:antialiased;
+  isolation:isolate;
+}
+
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.20'/%3E%3C/svg%3E");
+  opacity:.20;
+}
+
+button { font-family:var(--font); cursor:pointer; }
+
+.app {
+  width:100%;
+  min-height:100vh;
+  padding:0 24px 110px;
+}
+
+/* HEADER */
+
+.header {
+  height:66px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.ascend-wordmark {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.045em;
+  font-size:21.87px;
+  font-weight:800;
+  line-height:1;
+  color:var(--white);
+  text-shadow:var(--glow);
+  white-space:nowrap;
+}
+
+.ascend-letter { display:block; }
+
+.ascend-e {
+  width:.66em;
+  height:.69em;
+  flex:0 0 .66em;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:.025em 0;
+}
+
+.ascend-e span {
+  display:block;
+  width:100%;
+  height:.105em;
+  min-height:2px;
+  background:var(--white);
+  box-shadow:var(--glow);
+  clip-path:polygon(12% 0,100% 0,88% 100%,0 100%);
+}
+
+.header-actions {
+  display:flex;
+  align-items:center;
+  gap:22px;
+  color:rgba(250,249,246,.8);
+}
+
+.header-actions button {
+  border:0;
+  padding:0;
+  background:none;
+  color:inherit;
+  display:grid;
+  place-items:center;
+}
+
+.header-actions svg {
+  width:19px;
+  height:19px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.6;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+/* PAGE TITLE */
+
+.page-title {
+  margin-top:23px;
+  font-size:24px;
+  font-weight:600;
+  line-height:1.15;
+  letter-spacing:-.035em;
+  text-shadow:var(--glow);
+}
+
+.page-subtitle {
+  margin-top:7px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.5;
+}
+
+/* TODAY'S SCHEDULE */
+
+.today-section { margin-top:31px; }
+
+.section-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:15px;
+}
+
+.section-heading h2 {
+  font-size:16px;
+  font-weight:600;
+  letter-spacing:.075em;
+  text-transform:uppercase;
+}
+
+.view-schedules {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  border:0;
+  padding:0;
+  background:none;
+  color:rgba(250,249,246,.68);
+  font-size:12px;
+  font-weight:500;
+}
+
+.view-schedules svg {
+  width:17px;
+  height:17px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.6;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.today-empty {
+  padding:13px 0;
+  color:var(--muted);
+  font-size:12px;
+  border-bottom:1px solid var(--line);
+}
+
+/* CALENDAR */
+
+.calendar-section { margin-top:34px; }
+
+.calendar-heading {
+  margin-bottom:19px;
+  font-size:18px;
+  font-weight:600;
+  letter-spacing:-.02em;
+  text-shadow:var(--glow);
+}
+
+.calendar-top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:17px;
+}
+
+.month-label {
+  font-size:15px;
+  font-weight:600;
+}
+
+.month-controls {
+  display:flex;
+  align-items:center;
+  gap:13px;
+}
+
+.month-controls button {
+  width:25px;
+  height:25px;
+  display:grid;
+  place-items:center;
+  border:0;
+  background:none;
+  color:rgba(250,249,246,.9);
+  font-size:22px;
+  font-weight:400;
+}
+
+.weekdays,.calendar-grid {
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:5px;
+}
+
+.weekdays { margin-bottom:9px; }
+
+.weekdays span {
+  text-align:center;
+  color:rgba(250,249,246,.58);
+  font-size:10px;
+  font-weight:600;
+  text-transform:uppercase;
+}
+
+.calendar-grid { row-gap:6px; }
+
+.calendar-day {
+  position:relative;
+  width:100%;
+  height:43px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:0;
+  border-radius:5px;
+  background:transparent;
+  color:rgba(250,249,246,.88);
+  font-size:12px;
+  font-weight:500;
+  transition:background .15s ease,color .15s ease;
+}
+
+.calendar-day.outside { visibility:hidden; }
+
+.calendar-day.past {
+  color:rgba(250,249,246,.42);
+}
+
+.calendar-day.today:not(.selected) {
+  color:var(--white);
+  text-decoration:underline;
+  text-underline-offset:4px;
+  text-decoration-color:rgba(250,249,246,.7);
+}
+
+.calendar-day.selected {
+  background:var(--white);
+  color:var(--bg);
+  font-weight:700;
+}
+
+/* CLICKABLE CALENDAR PLUS */
+
+.calendar-plus {
+  position:absolute;
+  top:2px;
+  right:4px;
+  width:17px;
+  height:17px;
+  display:grid;
+  place-items:center;
+  border:0;
+  border-radius:50%;
+  background:transparent;
+  color:var(--bg);
+  font-size:16px;
+  font-weight:700;
+  line-height:1;
+  z-index:2;
+  padding:0;
+}
+
+.planned-dot {
+  position:absolute;
+  bottom:4px;
+  width:4px;
+  height:4px;
+  border-radius:50%;
+  background:currentColor;
+}
+
+/* SELECTED DATE */
+
+.selected-date {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:19px;
+}
+
+.selected-date-label {
+  color:var(--muted);
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+}
+
+.selected-date-value {
+  margin-top:4px;
+  font-size:14px;
+  font-weight:600;
+}
+
+.date-status {
+  color:var(--muted);
+  font-size:10px;
+  text-align:right;
+}
+
+/* FLAT SCHEDULE WORKOUT ACTION */
+
+.schedule-button {
+  width:fit-content;
+  min-height:36px;
+  margin:15px auto 0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  border:0;
+  border-radius:0;
+  padding:0;
+  background:transparent;
+  color:var(--white);
+  font-size:15px;
+  font-weight:600;
+  box-shadow:none;
+}
+
+.schedule-button svg {
+  width:19px;
+  height:19px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+}
+
+.schedule-button.hidden { display:none; }
+
+.past-message {
+  display:none;
+  margin-top:14px;
+  color:var(--muted);
+  font-size:11px;
+  text-align:center;
+}
+
+.past-message.visible { display:block; }
+
+/* SCHEDULE LIST PAGE */
+
+.schedule-page { display:none; }
+
+.schedule-page.active { display:block; }
+.planner-page.hidden { display:none; }
+
+.back-button {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-top:23px;
+  border:0;
+  background:none;
+  color:rgba(250,249,246,.7);
+  font-size:12px;
+}
+
+.back-button svg {
+  width:17px;
+  height:17px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.6;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.schedule-page-title {
+  margin-top:22px;
+  font-size:24px;
+  font-weight:600;
+  text-shadow:var(--glow);
+}
+
+.schedule-group { margin-top:29px; }
+
+.schedule-group h2 {
+  margin-bottom:13px;
+  font-size:14px;
+  font-weight:600;
+}
+
+.schedule-group p {
+  padding:12px 0;
+  border-bottom:1px solid var(--line);
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* SCHEDULING FLOW */
+
+.notice-backdrop {
+  display:none;
+  position:fixed;
+  z-index:30;
+  inset:0;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  background:rgba(0,0,0,.68);
+}
+
+.notice-backdrop.open { display:flex; }
+
+.notice {
+  width:100%;
+  max-width:340px;
+  padding:22px 0;
+  background:var(--bg);
+}
+
+.notice h3 {
+  font-size:19px;
+  font-weight:600;
+}
+
+.notice p {
+  margin-top:10px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+}
+
+.notice-date {
+  color:var(--white);
+  font-weight:600;
+}
+
+.notice-close {
+  width:100%;
+  height:40px;
+  margin-top:20px;
+  border:0;
+  border-radius:5px;
+  background:var(--white);
+  color:var(--bg);
+  font-size:12px;
+  font-weight:700;
+}
+
+/* BOTTOM NAVIGATION */
+
+.bottom-nav {
+  position:fixed;
+  z-index:5;
+  bottom:0;
+  left:0;
+  width:100%;
+  min-height:69px;
+  padding:9px 13px max(9px,env(safe-area-inset-bottom));
+  display:flex;
+  align-items:center;
+  justify-content:space-around;
+  background:rgba(23,25,28,.88);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+
+.nav-item {
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  color:rgba(250,249,246,.4);
+  text-decoration:none;
+  font-size:10px;
+  font-weight:500;
+}
+
+.nav-item svg {
+  width:19px;
+  height:19px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.5;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.nav-item.active { color:var(--white); }
+
+@media(max-width:360px) {
+  .app { padding-left:19px; padding-right:19px; }
+  .weekdays,.calendar-grid { gap:3px; }
+}
+</style>
+</head>
+
+<body>
+
+<main class="app">
+
+  <div class="planner-page" id="plannerPage">
+
+    <header class="header">
+      <div class="ascend-wordmark" aria-label="ASCEND">
+        <span class="ascend-letter">A</span>
+        <span class="ascend-letter">S</span>
+        <span class="ascend-letter">C</span>
+        <span class="ascend-e"><span></span><span></span><span></span></span>
+        <span class="ascend-letter">N</span>
+        <span class="ascend-letter">D</span>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" aria-label="Search">
+          <svg viewBox="0 0 24 24">
+            <circle cx="10.8" cy="10.8" r="6.8"></circle>
+            <path d="m16 16 4.5 4.5"></path>
+          </svg>
+        </button>
+        <button type="button" aria-label="Menu">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <h1 class="page-title">Plan your Workout</h1>
+
+    <section class="today-section">
+      <div class="section-heading">
+        <h2>TODAY'S SCHEDULE</h2>
+
+        <button class="view-schedules" id="viewSchedules" type="button">
+          <svg viewBox="0 0 24 24">
+            <path d="M2.5 12s3.4-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.4 6.5-9.5 6.5S2.5 12 2.5 12Z"></path>
+            <circle cx="12" cy="12" r="2.8"></circle>
+          </svg>
+          Schedules
+        </button>
+      </div>
+
+      <div class="today-empty" id="todaySchedule">
+        No workout scheduled for today.
+      </div>
+    </section>
+
+    <section class="calendar-section">
+      <h2 class="calendar-heading">Training Calendar</h2>
+
+      <div class="calendar-top">
+        <div class="month-label" id="monthLabel"></div>
+
+        <div class="month-controls">
+          <button type="button" id="previousMonth" aria-label="Previous month">‹</button>
+          <button type="button" id="nextMonth" aria-label="Next month">›</button>
+        </div>
+      </div>
+
+      <div class="weekdays">
+        <span>Mon</span><span>Tue</span><span>Wed</span>
+        <span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+      </div>
+
+      <div class="calendar-grid" id="calendarGrid"></div>
+
+      <div class="selected-date">
+        <div>
+          <div class="selected-date-label">Selected date</div>
+          <div class="selected-date-value" id="selectedDateValue"></div>
+        </div>
+        <div class="date-status" id="dateStatus"></div>
+      </div>
+
+      <button class="schedule-button" id="scheduleButton" type="button">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 5v14M5 12h14"></path>
+        </svg>
+        Schedule Workout
+      </button>
+
+      <div class="past-message" id="pastMessage">
+        Past dates are available for review only.
+      </div>
+    </section>
+
+  </div>
+
+  <section class="schedule-page" id="schedulePage">
+    <button class="back-button" id="backToPlanner" type="button">
+      <svg viewBox="0 0 24 24">
+        <path d="m15 18-6-6 6-6M9 12h12"></path>
+      </svg>
+      Back
+    </button>
+
+    <h1 class="schedule-page-title">Schedules</h1>
+
+    <div class="schedule-group">
+      <h2>Current</h2>
+      <p>No current workouts.</p>
+    </div>
+
+    <div class="schedule-group">
+      <h2>Upcoming</h2>
+      <p>No upcoming workouts.</p>
+    </div>
+
+    <div class="schedule-group">
+      <h2>Recent</h2>
+      <p>No recent workouts.</p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="bottom-nav">
+
+  <a class="nav-item" href="#">
+    <svg viewBox="0 0 24 24">
+      <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1Z"/>
+    </svg>
+    <span>Home</span>
+  </a>
+
+  <a class="nav-item active" href="#">
+    <svg viewBox="0 0 24 24">
+      <path d="M6 4h12l2 5-3 2-2-2-3 3-3-3-2 2-3-2 2-5Z"/>
+      <path d="m9 12-2 8m8-8 2 8M7 20h10"/>
+    </svg>
+    <span>Fitness</span>
+  </a>
+
+  <a class="nav-item" href="#">
+    <svg viewBox="0 0 24 24">
+      <path d="M4 7h16M6 7c0 7 2 12 6 12s6-5 6-12M8 4h8"/>
+    </svg>
+    <span>Nourish</span>
+  </a>
+
+  <a class="nav-item" href="#">
+    <svg viewBox="0 0 24 24">
+      <path d="M12 3v18M17 7c0-2-2-3-5-3S7 5 7 7s2 3 5 4 5 2 5 4-2 3-5 3-5-1-5-3"/>
+    </svg>
+    <span>Fortune</span>
+  </a>
+
+  <a class="nav-item" href="#">
+    <svg viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 7v5l3 2"/>
+    </svg>
+    <span>Rhythm</span>
+  </a>
+
+</nav>
+
+<div class="notice-backdrop" id="scheduleNotice">
+  <div class="notice" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
+    <h3 id="noticeTitle">Schedule Workout</h3>
+    <p>Selected date: <span class="notice-date" id="noticeDate"></span></p>
+    <p>The workout selection and saving flow will be connected in the next build step.</p>
+    <button class="notice-close" id="closeNotice" type="button">Close</button>
+  </div>
+</div>
+
+<script>
+function dateOnly(date) {
+  return new Date(date.getFullYear(),date.getMonth(),date.getDate());
+}
+
+const TODAY = dateOnly(new Date());
+
+let selectedDate = new Date(TODAY);
+let displayedMonth = new Date(TODAY.getFullYear(),TODAY.getMonth(),1);
+
+const plannedDates = new Set();
+
+function dateKey(date) {
+  return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
+}
+
+function isPastDate(date) {
+  return dateOnly(date) < TODAY;
+}
+
+function isToday(date) {
+  return dateKey(date) === dateKey(TODAY);
+}
+
+const calendarGrid = document.getElementById('calendarGrid');
+const monthLabel = document.getElementById('monthLabel');
+const selectedDateValue = document.getElementById('selectedDateValue');
+const dateStatus = document.getElementById('dateStatus');
+const scheduleButton = document.getElementById('scheduleButton');
+const pastMessage = document.getElementById('pastMessage');
+
+function renderCalendar() {
+  calendarGrid.innerHTML = '';
+
+  const year = displayedMonth.getFullYear();
+  const month = displayedMonth.getMonth();
+
+  monthLabel.textContent = displayedMonth.toLocaleDateString(undefined,{
+    month:'long',
+    year:'numeric'
+  });
+
+  const mondayOffset = (new Date(year,month,1).getDay()+6)%7;
+  const daysInMonth = new Date(year,month+1,0).getDate();
+
+  for (let i=0;i<mondayOffset;i++) {
+    const blank = document.createElement('div');
+    blank.className = 'calendar-day outside';
+    calendarGrid.appendChild(blank);
+  }
+
+  for (let day=1;day<=daysInMonth;day++) {
+    const date = new Date(year,month,day);
+    const key = dateKey(date);
+
+    const past = isPastDate(date);
+    const today = isToday(date);
+    const selected = key === dateKey(selectedDate);
+    const hasPlan = plannedDates.has(key);
+
+    const cell = document.createElement('button');
+    cell.type = 'button';
+    cell.className = 'calendar-day';
+
+    if (past) cell.classList.add('past');
+    if (today) cell.classList.add('today');
+    if (selected) cell.classList.add('selected');
+
+    const number = document.createElement('span');
+    number.textContent = day;
+    cell.appendChild(number);
+
+    if (hasPlan) {
+      const dot = document.createElement('span');
+      dot.className = 'planned-dot';
+      cell.appendChild(dot);
+    }
+
+    /* The plus opens the same scheduling flow as the action below. */
+    if (selected && !past) {
+      const plus = document.createElement('button');
+      plus.type = 'button';
+      plus.className = 'calendar-plus';
+      plus.textContent = '+';
+      plus.setAttribute('aria-label','Schedule workout for this date');
+
+      plus.addEventListener('click',(event) => {
+        event.stopPropagation();
+        openScheduleFlow(date);
+      });
+
+      cell.appendChild(plus);
+    }
+
+    cell.addEventListener('click',() => {
+      selectedDate = new Date(date);
+      renderCalendar();
+      updateSelectedDate();
+    });
+
+    calendarGrid.appendChild(cell);
+  }
+
+  updateSelectedDate();
+}
+
+function updateSelectedDate() {
+  selectedDateValue.textContent = selectedDate.toLocaleDateString(undefined,{
+    weekday:'long',
+    month:'long',
+    day:'numeric',
+    year:'numeric'
+  });
+
+  const past = isPastDate(selectedDate);
+
+  if (past) {
+    dateStatus.textContent = 'Review only';
+    scheduleButton.classList.add('hidden');
+    pastMessage.classList.add('visible');
+  } else {
+    dateStatus.textContent = isToday(selectedDate) ? 'Today' : 'Available';
+    scheduleButton.classList.remove('hidden');
+    pastMessage.classList.remove('visible');
+  }
+}
+
+document.getElementById('previousMonth').addEventListener('click',() => {
+  displayedMonth = new Date(
+    displayedMonth.getFullYear(),
+    displayedMonth.getMonth()-1,
+    1
+  );
+  renderCalendar();
+});
+
+document.getElementById('nextMonth').addEventListener('click',() => {
+  displayedMonth = new Date(
+    displayedMonth.getFullYear(),
+    displayedMonth.getMonth()+1,
+    1
+  );
+  renderCalendar();
+});
+
+/* ONE SHARED SCHEDULING ENTRY POINT */
+
+const notice = document.getElementById('scheduleNotice');
+const noticeDate = document.getElementById('noticeDate');
+
+function openScheduleFlow(date) {
+  if (isPastDate(date)) return;
+
+  noticeDate.textContent = date.toLocaleDateString(undefined,{
+    month:'long',
+    day:'numeric',
+    year:'numeric'
+  });
+
+  notice.classList.add('open');
+}
+
+scheduleButton.addEventListener('click',() => {
+  openScheduleFlow(selectedDate);
+});
+
+document.getElementById('closeNotice').addEventListener('click',() => {
+  notice.classList.remove('open');
+});
+
+notice.addEventListener('click',(event) => {
+  if (event.target === notice) {
+    notice.classList.remove('open');
+  }
+});
+
+/* SCHEDULE LIST NAVIGATION */
+
+const plannerPage = document.getElementById('plannerPage');
+const schedulePage = document.getElementById('schedulePage');
+
+document.getElementById('viewSchedules').addEventListener('click',() => {
+  plannerPage.classList.add('hidden');
+  schedulePage.classList.add('active');
+  window.scrollTo({top:0,behavior:'instant'});
+});
+
+document.getElementById('backToPlanner').addEventListener('click',() => {
+  schedulePage.classList.remove('active');
+  plannerPage.classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'instant'});
+});
+
+renderCalendar();
+</script>
+
+</body>
+</html>
