@@ -20,7 +20,7 @@ export default function FitnessPage({ onScheduleWorkout }) {
         <button
           className="fitness-calendar-button"
           type="button"
-          aria-label="Schedule workout"
+          aria-label="Open Workout Planner"
           onClick={onScheduleWorkout}
         >
           <svg viewBox="0 0 24 24" aria-hidden="true">
