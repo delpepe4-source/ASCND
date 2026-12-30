@@ -8,26 +8,28 @@ import ActivityHistory from "./components/ActivityHistory.jsx";
 
 import "./FitnessPage.css";
 
-export default function FitnessPage() {
+export default function FitnessPage({ onScheduleWorkout }) {
   return (
     <div className="fitness-page">
-<div className="fitness-workout-actions">
-  <button className="fitness-workout-button" type="button">
-    <span className="fitness-workout-play">▶</span>
-    <span>Start Workout</span>
-  </button>
+      <div className="fitness-workout-actions">
+        <button className="fitness-workout-button" type="button">
+          <span className="fitness-workout-play">▶</span>
+          <span>Start Workout</span>
+        </button>
 
-  <button
-    className="fitness-calendar-button"
-    type="button"
-    aria-label="Workout calendar"
-  >
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="3" y="5" width="18" height="16" rx="2" />
-      <path d="M16 3v4M8 3v4M3 10h18" />
-    </svg>
-  </button>
-</div>
+        <button
+          className="fitness-calendar-button"
+          type="button"
+          aria-label="Schedule workout"
+          onClick={onScheduleWorkout}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="2" />
+            <path d="M16 3v4M8 3v4M3 10h18" />
+          </svg>
+        </button>
+      </div>
+
       <ProgressOverview />
 
       <FitnessMetrics />
@@ -38,4 +40,3 @@ export default function FitnessPage() {
     </div>
   );
 }
-
