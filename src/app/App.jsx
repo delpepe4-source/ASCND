@@ -6,9 +6,11 @@ import HomePage from "../features/home/HomePage.jsx";
 import FitnessPage from "../features/fitness/FitnessPage.jsx";
 import WorkoutPlannerPage from "../features/fitness/components/WorkoutPlannerPage.jsx";
 import ScheduleWorkoutPage from "../features/fitness/components/ScheduleWorkoutPage.jsx";
+import ExerciseLibraryPage from "../features/fitness/components/ExerciseLibraryPage.jsx";
 
 export default function App() {
   const [activePage, setActivePage] = useState("Home");
+
   const [selectedWorkoutDate, setSelectedWorkoutDate] = useState(
     () => new Date()
   );
@@ -19,6 +21,14 @@ export default function App() {
         return (
           <FitnessPage
             onScheduleWorkout={() => setActivePage("WorkoutPlanner")}
+            onOpenExerciseLibrary={() => setActivePage("ExerciseLibrary")}
+          />
+        );
+
+      case "ExerciseLibrary":
+        return (
+          <ExerciseLibraryPage
+            onBack={() => setActivePage("Fitness")}
           />
         );
 
@@ -44,10 +54,10 @@ export default function App() {
     }
   };
 
-  // Keep Fitness highlighted throughout the workout planning flow.
   const navigationPage = [
     "WorkoutPlanner",
     "ScheduleWorkout",
+    "ExerciseLibrary",
   ].includes(activePage)
     ? "Fitness"
     : activePage;
