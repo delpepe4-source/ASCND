@@ -368,7 +368,6 @@ const ExerciseCategoryMap = (() => {
         reverse-plank
         russian-twists
         seated-knee-tuck
-        seated-spinal-twist
         side-plank
         side-plank-hip-dip
         side-plank-leg-raise
