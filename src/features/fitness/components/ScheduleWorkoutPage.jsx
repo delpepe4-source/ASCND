@@ -21,10 +21,10 @@ export default function ScheduleWorkoutPage({ onBack }) {
         className="schedule-back-button"
         type="button"
         onClick={onBack}
-        aria-label="Back to Fitness"
+        aria-label="Back to Workout Planner"
       >
         <span aria-hidden="true">←</span>
-        <span>Fitness</span>
+        <span>Workout Planner</span>
       </button>
 
       <header className="schedule-heading">
