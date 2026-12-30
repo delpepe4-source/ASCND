@@ -1,5 +1,4 @@
 
-
 import React, { useEffect, useMemo, useRef, useState } from "react";
 
 import "../data/categories.js";
@@ -16,19 +15,20 @@ export default function ExerciseLibraryPage({ onBack }) {
   const [catalog, setCatalog] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [selectedExercise, setSelectedExercise] = useState(null);
-
   const [images, setImages] = useState({});
   const [activeFrame, setActiveFrame] = useState("");
   const [imageLoading, setImageLoading] = useState(false);
+  const [downloadProgress, setDownloadProgress] = useState(null);
+
   const backgroundDownloadStarted = useRef(false);
 
   const categoryMap = window.ExerciseCategoryMap || {};
   const instructionsMap = window.ExerciseInstructions || {};
 
+  // Load the exercise catalog
   useEffect(() => {
     let cancelled = false;
 
@@ -62,8 +62,9 @@ export default function ExerciseLibraryPage({ onBack }) {
     };
   }, []);
 
-  const categories = useMemo(() => {
-    return [
+  // Existing ASCND categories
+  const categories = useMemo(
+    () => [
       { id: "all", label: "All Exercises" },
       { id: "fullBody", label: "Full Body" },
       { id: "upperBody", label: "Upper Body" },
@@ -71,20 +72,23 @@ export default function ExerciseLibraryPage({ onBack }) {
       { id: "core", label: "Core" },
       { id: "flexibility", label: "Flexibility" },
       { id: "conditioning", label: "Conditioning" },
-    ];
-  }, []);
+    ],
+    []
+  );
 
   const exercises = catalog?.exercises || [];
 
+  // Search and category selection
   const filteredExercises = useMemo(() => {
+    const query = search.trim().toLowerCase();
+
     return exercises.filter((exercise) => {
       const matchesSearch =
-        !search ||
-        exercise.name?.toLowerCase().includes(search.toLowerCase()) ||
-        exercise.id?.toLowerCase().includes(search.toLowerCase());
+        !query ||
+        exercise.name?.toLowerCase().includes(query) ||
+        exercise.id?.toLowerCase().includes(query);
 
-      const assignedCategory =
-        categoryMap.getCategory?.(exercise.id);
+      const assignedCategory = categoryMap.getCategory?.(exercise.id);
 
       const matchesCategory =
         selectedCategory === "all" ||
@@ -94,8 +98,9 @@ export default function ExerciseLibraryPage({ onBack }) {
     });
   }, [exercises, search, selectedCategory, categoryMap]);
 
+  // Load and cache the selected exercise illustrations
   useEffect(() => {
-    if (!selectedExercise) return;
+    if (!selectedExercise) return undefined;
 
     let cancelled = false;
     const objectUrls = [];
@@ -103,18 +108,18 @@ export default function ExerciseLibraryPage({ onBack }) {
     async function loadFrames() {
       setImageLoading(true);
       setImages({});
+      setActiveFrame("");
 
       const frameEntries = Object.entries(
         selectedExercise.images || {}
       );
 
-      const loadedImages = {};
+      let firstLoadedFrame = "";
 
       for (const [frame, path] of frameEntries) {
         try {
           const url = await loadExerciseImage(path);
           objectUrls.push(url);
-          loadedImages[frame] = url;
 
           if (!cancelled) {
             setImages((previous) => ({
@@ -122,7 +127,10 @@ export default function ExerciseLibraryPage({ onBack }) {
               [frame]: url,
             }));
 
-            setActiveFrame((current) => current || frame);
+            if (!firstLoadedFrame) {
+              firstLoadedFrame = frame;
+              setActiveFrame(frame);
+            }
           }
         } catch (err) {
           console.error(
@@ -132,7 +140,7 @@ export default function ExerciseLibraryPage({ onBack }) {
         }
       }
 
-      if (!cancelled && Object.keys(loadedImages).length === 0) {
+      if (!cancelled && objectUrls.length === 0) {
         setError("Unable to load this exercise's illustrations.");
       }
 
@@ -148,46 +156,25 @@ export default function ExerciseLibraryPage({ onBack }) {
       objectUrls.forEach((url) => URL.revokeObjectURL(url));
     };
   }, [selectedExercise]);
-useEffect(() => {
-  if (!selectedExercise || backgroundDownloadStarted.current) {
-    return;
-  }
 
-  backgroundDownloadStarted.current = true;
+  // Start background downloads once an exercise is opened
+  useEffect(() => {
+    if (
+      !selectedExercise ||
+      backgroundDownloadStarted.current
+    ) {
+      return;
+    }
 
-  async function beginDownloads() {
-    try {
-      await startBackgroundDownloads((progress) => {
-        setDownloadProgress(progress);
-      });
-    } catch (err) {
+    backgroundDownloadStarted.current = true;
+
+    startBackgroundDownloads((progress) => {
+      setDownloadProgress(progress);
+    }).catch((err) => {
       console.error("Background image download failed:", err);
       backgroundDownloadStarted.current = false;
-    }
-  }
-
-  beginDownloads();
-}, [selectedExercise]);
-    let cancelled = false;
-
-    async function beginDownloads() {
-      try {
-        await startBackgroundDownloads((progress) => {
-          if (!cancelled) {
-            setDownloadProgress(progress);
-          }
-        });
-      } catch (err) {
-        console.error("Background image download failed:", err);
-      }
-    }
-
-    beginDownloads();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [selectedExercise, downloadProgress]);
+    });
+  }, [selectedExercise]);
 
   function openExercise(exercise) {
     setError("");
@@ -203,6 +190,27 @@ useEffect(() => {
     setError("");
   }
 
+  // Instructions can contain either arrays or plain strings
+  function renderInstructionContent(value) {
+    if (Array.isArray(value)) {
+      return (
+        <ol>
+          {value.map((step, index) => (
+            <li key={index}>
+              {String(step).replace(/^\d+\.\s*/, "")}
+            </li>
+          ))}
+        </ol>
+      );
+    }
+
+    if (typeof value === "string" && value.trim()) {
+      return <p>{value}</p>;
+    }
+
+    return null;
+  }
+
   if (loading) {
     return (
       <div className="exercise-library">
@@ -214,9 +222,14 @@ useEffect(() => {
   if (!catalog) {
     return (
       <div className="exercise-library">
-        <button className="exercise-back" onClick={onBack}>
+        <button
+          className="exercise-back"
+          onClick={onBack}
+          type="button"
+        >
           ← Back to Fitness
         </button>
+
         <p>{error || "Exercise library unavailable."}</p>
       </div>
     );
@@ -269,7 +282,9 @@ useEffect(() => {
                 key={category.id}
                 type="button"
                 className={
-                  selectedCategory === category.id ? "active" : ""
+                  selectedCategory === category.id
+                    ? "active"
+                    : ""
                 }
                 onClick={() => setSelectedCategory(category.id)}
               >
@@ -314,17 +329,22 @@ useEffect(() => {
           </div>
 
           <div className="exercise-frame-controls">
-            {Object.keys(selectedExercise.images || {}).map((frame) => (
-              <button
-                key={frame}
-                type="button"
-                className={activeFrame === frame ? "active" : ""}
-                onClick={() => setActiveFrame(frame)}
-                disabled={!images[frame]}
-              >
-                {frame.charAt(0).toUpperCase() + frame.slice(1)}
-              </button>
-            ))}
+            {Object.keys(selectedExercise.images || {}).map(
+              (frame) => (
+                <button
+                  key={frame}
+                  type="button"
+                  className={
+                    activeFrame === frame ? "active" : ""
+                  }
+                  onClick={() => setActiveFrame(frame)}
+                  disabled={!images[frame]}
+                >
+                  {frame.charAt(0).toUpperCase() +
+                    frame.slice(1)}
+                </button>
+              )
+            )}
           </div>
 
           <div className="exercise-information">
@@ -340,47 +360,45 @@ useEffect(() => {
               {selectedExercise.level || "Not specified"}
             </p>
 
-            {selectedExercise.primaryMuscles && (
+            {selectedExercise.primaryMuscles?.length > 0 && (
               <p>
                 <strong>Primary muscles:</strong>{" "}
                 {selectedExercise.primaryMuscles.join(", ")}
               </p>
             )}
 
-            {selectedExercise.secondaryMuscles && (
+            {selectedExercise.secondaryMuscles?.length > 0 && (
               <p>
                 <strong>Secondary muscles:</strong>{" "}
                 {selectedExercise.secondaryMuscles.join(", ")}
               </p>
             )}
 
-            {instructions.startingPosition && (
-              <section>
-                <h2>Starting Position</h2>
-                <p>{instructions.startingPosition}</p>
-              </section>
-            )}
+            {[
+              "startingPosition",
+              "execution",
+              "breathing",
+              "safetyTips",
+            ].map((key) => {
+              const content =
+                renderInstructionContent(instructions[key]);
 
-            {instructions.execution && (
-              <section>
-                <h2>Execution</h2>
-                <p>{instructions.execution}</p>
-              </section>
-            )}
+              if (!content) return null;
 
-            {instructions.breathing && (
-              <section>
-                <h2>Breathing</h2>
-                <p>{instructions.breathing}</p>
-              </section>
-            )}
+              const headings = {
+                startingPosition: "Starting Position",
+                execution: "Execution",
+                breathing: "Breathing",
+                safetyTips: "Safety Tips",
+              };
 
-            {instructions.safetyTips && (
-              <section>
-                <h2>Safety Tips</h2>
-                <p>{instructions.safetyTips}</p>
-              </section>
-            )}
+              return (
+                <section key={key}>
+                  <h2>{headings[key]}</h2>
+                  {content}
+                </section>
+              );
+            })}
           </div>
         </>
       )}
@@ -389,8 +407,10 @@ useEffect(() => {
         <div className="exercise-download-status">
           <div className="exercise-download-heading">
             <strong>Illustration Downloads</strong>
+
             <span>
-              {downloadProgress.completed} / {downloadProgress.total}
+              {downloadProgress.completed} /{" "}
+              {downloadProgress.total}
             </span>
           </div>
 
