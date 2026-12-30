@@ -148,10 +148,26 @@ export default function ExerciseLibraryPage({ onBack }) {
       objectUrls.forEach((url) => URL.revokeObjectURL(url));
     };
   }, [selectedExercise]);
+useEffect(() => {
+  if (!selectedExercise || backgroundDownloadStarted.current) {
+    return;
+  }
 
-  useEffect(() => {
-    if (!selectedExercise || downloadProgress) return;
+  backgroundDownloadStarted.current = true;
 
+  async function beginDownloads() {
+    try {
+      await startBackgroundDownloads((progress) => {
+        setDownloadProgress(progress);
+      });
+    } catch (err) {
+      console.error("Background image download failed:", err);
+      backgroundDownloadStarted.current = false;
+    }
+  }
+
+  beginDownloads();
+}, [selectedExercise]);
     let cancelled = false;
 
     async function beginDownloads() {
