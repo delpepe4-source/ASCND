@@ -8,7 +8,10 @@ import ActivityHistory from "./components/ActivityHistory.jsx";
 
 import "./FitnessPage.css";
 
-export default function FitnessPage({ onScheduleWorkout }) {
+export default function FitnessPage({
+  onScheduleWorkout,
+  onOpenExerciseLibrary,
+}) {
   return (
     <div className="fitness-page">
       
