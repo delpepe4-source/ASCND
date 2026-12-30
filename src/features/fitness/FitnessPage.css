@@ -331,3 +331,24 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+.fitness-secondary-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.fitness-library-button {
+  padding: 9px 13px;
+  color: var(--ascend-white);
+  background: rgba(250, 249, 246, 0.07);
+  border: 1px solid rgba(250, 249, 246, 0.15);
+  border-radius: 8px;
+  font-family: var(--font-primary);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.fitness-library-button:hover {
+  background: rgba(250, 249, 246, 0.14);
+}
