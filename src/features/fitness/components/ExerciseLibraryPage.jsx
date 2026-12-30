@@ -24,8 +24,7 @@ export default function ExerciseLibraryPage({ onBack }) {
   const [images, setImages] = useState({});
   const [activeFrame, setActiveFrame] = useState("");
   const [imageLoading, setImageLoading] = useState(false);
-
-  const [downloadProgress, setDownloadProgress] = useState(null);
+  const backgroundDownloadStarted = useRef(false);
 
   const categoryMap = window.ExerciseCategoryMap || {};
   const instructionsMap = window.ExerciseInstructions || {};
