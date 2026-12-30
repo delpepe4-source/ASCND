@@ -61,14 +61,3 @@ export default function App() {
     </AppLayout>
   );
 }
-
-
-  return (
-    <AppLayout
-      activePage={navigationPage}
-      onNavigate={setActivePage}
-    >
-      {renderPage()}
-    </AppLayout>
-  );
-}
