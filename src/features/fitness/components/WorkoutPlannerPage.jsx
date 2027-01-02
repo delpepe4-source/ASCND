@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 
 import "./WorkoutPlannerPage.css";
@@ -19,10 +18,64 @@ function dateKey(date) {
   ].join("-");
 }
 
+function formatTime(time) {
+  if (!time) return "Time not set";
+
+  const [hours, minutes] = time.split(":");
+
+  return new Date(
+    2000,
+    0,
+    1,
+    Number(hours),
+    Number(minutes)
+  ).toLocaleTimeString([], {
+    hour: "numeric",
+    minute: "2-digit",
+  });
+}
+
+function WorkoutItem({ workout, onComplete }) {
+  return (
+    <article className="wp-workout-item">
+      <div className="wp-workout-item-main">
+        <div className="wp-workout-category">
+          {workout.category}
+        </div>
+
+        <h3>{workout.title || `${workout.category} Workout`}</h3>
+
+        <p>
+          {formatTime(workout.startTime)} ·{" "}
+          {workout.exercises?.length || 0} exercises
+        </p>
+
+        {workout.status === "completed" && (
+          <span className="wp-completed-label">
+            Completed
+          </span>
+        )}
+      </div>
+
+      {workout.status !== "completed" && (
+        <button
+          className="wp-complete-button"
+          type="button"
+          onClick={() => onComplete(workout.id)}
+        >
+          Complete
+        </button>
+      )}
+    </article>
+  );
+}
+
 export default function WorkoutPlannerPage({
   selectedDate,
   onDateChange,
   onScheduleWorkout,
+  workouts = [],
+  onUpdateWorkout,
 }) {
   const today = dateOnly(new Date());
 
@@ -42,13 +95,12 @@ export default function WorkoutPlannerPage({
     dateKey(date) === dateKey(selectedDate);
 
   const changeMonth = (amount) => {
-    setDisplayedMonth(
-      (current) =>
-        new Date(
-          current.getFullYear(),
-          current.getMonth() + amount,
-          1
-        )
+    setDisplayedMonth((current) =>
+      new Date(
+        current.getFullYear(),
+        current.getMonth() + amount,
+        1
+      )
     );
   };
 
@@ -68,6 +120,17 @@ export default function WorkoutPlannerPage({
       day: "numeric",
       year: "numeric",
     }
+  );
+
+  const todayKey = dateKey(today);
+  const selectedKey = dateKey(selectedDate);
+
+  const todayWorkouts = workouts.filter(
+    (workout) => workout.date === todayKey
+  );
+
+  const selectedWorkouts = workouts.filter(
+    (workout) => workout.date === selectedKey
   );
 
   const daysInMonth = new Date(
@@ -112,6 +175,37 @@ export default function WorkoutPlannerPage({
     }
   };
 
+  const completeWorkout = (workoutId) => {
+    onUpdateWorkout?.(workoutId, {
+      status: "completed",
+      completedAt: new Date().toISOString(),
+    });
+  };
+
+  const upcomingWorkouts = workouts
+    .filter(
+      (workout) =>
+        workout.date > todayKey &&
+        workout.status !== "completed"
+    )
+    .sort((a, b) =>
+      `${a.date} ${a.startTime || "99:99"}`.localeCompare(
+        `${b.date} ${b.startTime || "99:99"}`
+      )
+    );
+
+  const recentWorkouts = workouts
+    .filter(
+      (workout) =>
+        workout.date < todayKey ||
+        workout.status === "completed"
+    )
+    .sort((a, b) =>
+      `${b.date} ${b.startTime || ""}`.localeCompare(
+        `${a.date} ${a.startTime || ""}`
+      )
+    );
+
   if (showSchedules) {
     return (
       <div className="workout-planner-page">
@@ -128,17 +222,72 @@ export default function WorkoutPlannerPage({
 
         <section className="wp-schedule-group">
           <h2>Current</h2>
-          <p>No current workouts.</p>
+
+          {todayWorkouts.length ? (
+            todayWorkouts.map((workout) => (
+              <WorkoutItem
+                key={workout.id}
+                workout={workout}
+                onComplete={completeWorkout}
+              />
+            ))
+          ) : (
+            <p>No current workouts.</p>
+          )}
         </section>
 
         <section className="wp-schedule-group">
           <h2>Upcoming</h2>
-          <p>No upcoming workouts.</p>
+
+          {upcomingWorkouts.length ? (
+            upcomingWorkouts.map((workout) => (
+              <div key={workout.id}>
+                <div className="wp-workout-date">
+                  {new Date(
+                    `${workout.date}T00:00:00`
+                  ).toLocaleDateString(undefined, {
+                    month: "short",
+                    day: "numeric",
+                    year: "numeric",
+                  })}
+                </div>
+
+                <WorkoutItem
+                  workout={workout}
+                  onComplete={completeWorkout}
+                />
+              </div>
+            ))
+          ) : (
+            <p>No upcoming workouts.</p>
+          )}
         </section>
 
         <section className="wp-schedule-group">
           <h2>Recent</h2>
-          <p>No recent workouts.</p>
+
+          {recentWorkouts.length ? (
+            recentWorkouts.map((workout) => (
+              <div key={workout.id}>
+                <div className="wp-workout-date">
+                  {new Date(
+                    `${workout.date}T00:00:00`
+                  ).toLocaleDateString(undefined, {
+                    month: "short",
+                    day: "numeric",
+                    year: "numeric",
+                  })}
+                </div>
+
+                <WorkoutItem
+                  workout={workout}
+                  onComplete={completeWorkout}
+                />
+              </div>
+            ))
+          ) : (
+            <p>No recent workouts.</p>
+          )}
         </section>
       </div>
     );
@@ -165,9 +314,19 @@ export default function WorkoutPlannerPage({
           </button>
         </div>
 
-        <div className="wp-today-empty">
-          No workout scheduled for today.
-        </div>
+        {todayWorkouts.length ? (
+          todayWorkouts.map((workout) => (
+            <WorkoutItem
+              key={workout.id}
+              workout={workout}
+              onComplete={completeWorkout}
+            />
+          ))
+        ) : (
+          <div className="wp-today-empty">
+            No workout scheduled for today.
+          </div>
+        )}
       </section>
 
       <section className="wp-calendar-section">
@@ -225,6 +384,11 @@ export default function WorkoutPlannerPage({
             const todayCell = isToday(item.date);
             const selected = isSelected(item.date);
 
+            const hasWorkout = workouts.some(
+              (workout) =>
+                workout.date === dateKey(item.date)
+            );
+
             return (
               <div
                 className="wp-calendar-cell"
@@ -237,13 +401,21 @@ export default function WorkoutPlannerPage({
                     past ? "past" : "",
                     todayCell ? "today" : "",
                     selected ? "selected" : "",
+                    hasWorkout ? "has-workout" : "",
                   ].filter(Boolean).join(" ")}
-                  aria-label={item.date.toDateString()}
+                  aria-label={`${item.date.toDateString()}${hasWorkout ? ", workout scheduled" : ""}`}
                   aria-pressed={selected}
                   onClick={() => onDateChange(item.date)}
                 >
                   {item.date.getDate()}
                 </button>
+
+                {hasWorkout && (
+                  <span
+                    className="wp-calendar-workout-dot"
+                    aria-hidden="true"
+                  />
+                )}
 
                 {selected && !past && (
                   <button
@@ -280,6 +452,18 @@ export default function WorkoutPlannerPage({
           </div>
         </div>
 
+        {selectedWorkouts.length > 0 && (
+          <div className="wp-selected-workouts">
+            {selectedWorkouts.map((workout) => (
+              <WorkoutItem
+                key={workout.id}
+                workout={workout}
+                onComplete={completeWorkout}
+              />
+            ))}
+          </div>
+        )}
+
         {!selectedIsPast ? (
           <button
             className="wp-schedule-button"
@@ -297,4 +481,3 @@ export default function WorkoutPlannerPage({
     </div>
   );
 }
-
