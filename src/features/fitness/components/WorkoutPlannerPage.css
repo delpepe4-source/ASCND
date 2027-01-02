@@ -1,391 +1,103 @@
-
-
 /* =========================================================
-   ASCND — WORKOUT PLANNER
+   SAVED WORKOUTS
    ========================================================= */
 
-.workout-planner-page {
-  width: 100%;
-  padding-bottom: 30px;
-
-  color: #FAF9F6;
-  font-family: var(--font-primary, 'Barlow', sans-serif);
-}
-
-/* PAGE TITLE */
-
-.wp-page-title {
-  margin-top: 23px;
-
-  font-size: 24px;
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.035em;
-
-  text-shadow:
-    0 0 4px rgba(250, 249, 246, .18),
-    0 0 9px rgba(255, 255, 255, .07);
-}
-
-/* TODAY'S SCHEDULE */
-
-.wp-today-section {
-  margin-top: 31px;
-}
-
-.wp-section-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  margin-bottom: 15px;
-}
-
-.wp-section-heading h2 {
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: .075em;
-}
-
-.wp-view-schedules {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-
-  border: 0;
-  padding: 0;
-
-  background: none;
-  color: rgba(250, 249, 246, .68);
-
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 500;
-
-  cursor: pointer;
-}
-
-.wp-view-schedules svg {
-  width: 17px;
-  height: 17px;
-
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.wp-today-empty {
-  padding: 13px 0;
-
-  color: rgba(250, 249, 246, .48);
-  font-size: 12px;
-
-  border-bottom: 1px solid rgba(250, 249, 246, .10);
-}
-
-/* CALENDAR */
-
-.wp-calendar-section {
-  margin-top: 34px;
-}
-
-.wp-calendar-heading {
-  margin-bottom: 19px;
-
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: -.02em;
-
-  text-shadow:
-    0 0 4px rgba(250, 249, 246, .18),
-    0 0 9px rgba(255, 255, 255, .07);
-}
-
-.wp-calendar-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  margin-bottom: 17px;
-}
-
-.wp-month-label {
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.wp-month-controls {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-}
-
-.wp-month-controls button {
-  width: 25px;
-  height: 25px;
-
-  display: grid;
-  place-items: center;
-
-  border: 0;
-  padding: 0;
-
-  background: none;
-  color: rgba(250, 249, 246, .9);
-
-  font-family: inherit;
-  font-size: 22px;
-  font-weight: 400;
-
-  cursor: pointer;
-}
-
-.wp-weekdays,
-.wp-calendar-grid {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 5px;
-}
-
-.wp-weekdays {
-  margin-bottom: 9px;
-}
-
-.wp-weekdays span {
-  text-align: center;
-
-  color: rgba(250, 249, 246, .58);
-  font-size: 10px;
-  font-weight: 600;
-}
-
-/* CALENDAR CELLS */
-
-.wp-calendar-cell {
-  position: relative;
-  width: 100%;
-  height: 43px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.wp-calendar-empty {
-  height: 43px;
-}
-
-.wp-calendar-day {
-  width: 100%;
-  height: 43px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  border: 0;
-  border-radius: 5px;
-  padding: 0;
-
-  background: transparent;
-  color: rgba(250, 249, 246, .88);
-
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 500;
-
-  cursor: pointer;
-  transition:
-    background .15s ease,
-    color .15s ease;
-}
-
-.wp-calendar-day.past {
-  color: rgba(250, 249, 246, .42);
-}
-
-.wp-calendar-day.today:not(.selected) {
-  color: #FAF9F6;
-
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  text-decoration-color: rgba(250, 249, 246, .7);
-}
-
-.wp-calendar-day.selected {
-  background: #FAF9F6;
-  color: #17191C;
-
-  font-weight: 700;
-}
-
-/* CALENDAR PLUS ACTION */
-
-.wp-calendar-plus {
-  position: absolute;
-  top: 2px;
-  right: 4px;
-  z-index: 2;
-
-  width: 17px;
-  height: 17px;
-
-  display: grid;
-  place-items: center;
-
-  border: 0;
-  border-radius: 50%;
-  padding: 0;
-
-  background: transparent;
-  color: #17191C;
-
-  font-family: inherit;
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1;
-
-  cursor: pointer;
-}
-
-/* SELECTED DATE */
-
-.wp-selected-date {
+.wp-workout-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-
-  margin-top: 19px;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(250, 249, 246, .10);
 }
 
-.wp-selected-date-label {
+.wp-workout-category {
   color: rgba(250, 249, 246, .48);
-
   font-size: 10px;
   font-weight: 600;
   letter-spacing: .09em;
   text-transform: uppercase;
 }
 
-.wp-selected-date-value {
-  margin-top: 4px;
-
+.wp-workout-item h3 {
+  margin: 4px 0;
+  color: #FAF9F6;
   font-size: 14px;
   font-weight: 600;
 }
 
-.wp-date-status {
-  color: rgba(250, 249, 246, .48);
-
-  font-size: 10px;
-  text-align: right;
-}
-
-/* SCHEDULE WORKOUT ACTION */
-
-.wp-schedule-button {
-  width: fit-content;
-  min-height: 36px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  margin: 15px auto 0;
-  padding: 0;
-
-  border: 0;
-  border-radius: 0;
-
-  background: transparent;
-  color: #FAF9F6;
-
-  font-family: inherit;
-  font-size: 15px;
-  font-weight: 600;
-
-  cursor: pointer;
-}
-
-.wp-past-message {
-  display: block;
-
-  margin-top: 14px;
-
+.wp-workout-item p {
+  margin: 0;
   color: rgba(250, 249, 246, .48);
   font-size: 11px;
-  text-align: center;
 }
 
-/* SCHEDULES VIEW */
-
-.wp-back-button {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-
-  margin-top: 23px;
-  padding: 0;
-
-  border: 0;
-  background: none;
-
-  color: rgba(250, 249, 246, .7);
-
-  font-family: inherit;
-  font-size: 12px;
-
+.wp-complete-button {
+  flex-shrink: 0;
+  padding: 7px 11px;
+  border: 1px solid rgba(250, 249, 246, .35);
+  border-radius: 20px;
+  background: transparent;
+  color: #FAF9F6;
+  font: inherit;
+  font-size: 11px;
   cursor: pointer;
 }
 
-.wp-back-button span {
-  font-size: 22px;
-  line-height: 1;
+.wp-complete-button:hover {
+  background: rgba(250, 249, 246, .12);
 }
 
-.wp-schedule-title {
-  margin-top: 22px;
-
-  font-size: 24px;
-  font-weight: 600;
-
-  text-shadow:
-    0 0 4px rgba(250, 249, 246, .18),
-    0 0 9px rgba(255, 255, 255, .07);
+.wp-completed-label {
+  display: inline-block;
+  margin-top: 5px;
+  color: #9BC9A5;
+  font-size: 10px;
 }
+
+.wp-workout-date {
+  margin-top: 12px;
+  color: rgba(250, 249, 246, .48);
+  font-size: 11px;
+}
+
+.wp-selected-workouts {
+  margin-top: 10px;
+}
+
+/* CALENDAR WORKOUT INDICATOR */
+
+.wp-calendar-cell {
+  position: relative;
+}
+
+.wp-calendar-day.has-workout {
+  font-weight: 700;
+}
+
+.wp-calendar-workout-dot {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #F0A36C;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.wp-calendar-day.selected + .wp-calendar-workout-dot {
+  background: #F0A36C;
+}
+
+/* SCHEDULE GROUPS */
 
 .wp-schedule-group {
-  margin-top: 29px;
+  margin-top: 25px;
 }
 
-.wp-schedule-group h2 {
-  margin-bottom: 13px;
-
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.wp-schedule-group p {
+.wp-schedule-group > p {
   padding: 12px 0;
-
   border-bottom: 1px solid rgba(250, 249, 246, .10);
-
-  color: rgba(250, 249, 246, .48);
-  font-size: 12px;
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 360px) {
-  .workout-planner-page {
-    padding-bottom: 25px;
-  }
-
-  .wp-weekdays,
-  .wp-calendar-grid {
-    gap: 3px;
-  }
 }
