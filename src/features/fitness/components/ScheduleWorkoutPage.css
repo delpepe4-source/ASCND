@@ -1,261 +1,253 @@
-
-
 /* =========================================================
-   ASCND — SCHEDULE WORKOUT PAGE
+   WORKOUT BUILDER
    ========================================================= */
 
-.schedule-workout-page {
-  width: 100%;
-  max-width: 560px;
-  margin: 0 auto;
-  padding: 12px 0 34px;
+.schedule-builder {
+  margin-top: 16px;
 }
 
-/* BACK BUTTON */
-
-.schedule-back-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 0;
+.schedule-change-category {
+  padding: 0;
   border: 0;
   background: transparent;
-  color: rgba(250, 249, 246, 0.68);
+  color: rgba(250, 249, 246, .62);
   font: inherit;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: color 0.2s ease;
-}
-
-.schedule-back-button:hover {
-  color: var(--ascend-white);
-}
-
-.schedule-back-button span:first-child {
-  font-size: 20px;
-  line-height: 1;
-}
-
-/* HEADING */
-
-.schedule-heading {
-  margin: 8px 0 18px;
-  text-align: center;
-}
-
-.schedule-heading h1 {
-  margin: 0;
-  color: var(--ascend-white);
-  font-size: 32px;
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.035em;
-  text-shadow: var(--ascend-glow);
-}
-
-.schedule-heading p {
-  margin: 7px 0 0;
-  color: rgba(250, 249, 246, 0.55);
   font-size: 12px;
-  line-height: 1.4;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  cursor: pointer;
 }
 
-/* CATEGORY LAYOUT */
-
-.schedule-category-layout {
-  display: grid;
-  grid-template-columns:
-    minmax(0, 1fr)
-    minmax(112px, 1.4fr)
-    minmax(0, 1fr);
-  grid-template-rows: 1fr;
-  align-items: center;
-  gap: 4px;
-  width: 100%;
-  min-height: 350px;
+.schedule-builder > h2 {
+  margin: 15px 0 20px;
+  color: var(--ascend-white);
+  font-size: 25px;
+  font-weight: 600;
 }
 
-.schedule-category-column {
-  grid-row: 1;
+.schedule-date-summary {
   display: flex;
   flex-direction: column;
-  justify-content: space-evenly;
-  align-items: center;
-  height: 340px;
-  gap: 7px;
-  z-index: 1;
+  gap: 5px;
+  margin-bottom: 18px;
+  padding: 13px;
+  border: 1px solid rgba(250, 249, 246, .14);
+  border-radius: 12px;
+  background: rgba(250, 249, 246, .045);
 }
 
-.schedule-category-column:first-child {
-  grid-column: 1;
+.schedule-date-summary span {
+  color: rgba(250, 249, 246, .48);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
 }
 
-.schedule-category-column:last-of-type {
-  grid-column: 3;
-}
-
-/* CATEGORY BUTTONS */
-
-.schedule-category-button {
-  width: 100%;
-  max-width: 112px;
-  padding: 9px 4px;
-  border: 1px solid rgba(250, 249, 246, 0.38);
-  border-radius: 30px;
-  background: transparent;
+.schedule-date-summary strong {
   color: var(--ascend-white);
-  font: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  text-align: center;
-  cursor: pointer;
-  transition:
-    background 0.2s ease,
-    color 0.2s ease,
-    border-color 0.2s ease,
-    transform 0.2s ease;
+  font-size: 13px;
 }
 
-.schedule-category-button:hover {
-  border-color: var(--ascend-white);
-}
-
-.schedule-category-button.selected {
-  transform: scale(1.05);
-  border-color: var(--ascend-white);
-  background: var(--ascend-white);
-  color: var(--ascend-background);
-  box-shadow: var(--ascend-glow);
-}
-
-/* CENTER MODEL */
-
-.schedule-model-container {
-  grid-column: 2;
-  grid-row: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 0;
-  height: 350px;
-  overflow: visible;
-}
-
-.schedule-mannequin {
+.schedule-field-label {
   display: block;
-  width: 150%;
-  height: 120%;
-  max-width: none;
-  object-fit: contain;
-  pointer-events: none;
+  margin-bottom: 7px;
+  color: var(--ascend-white);
+  font-size: 12px;
+  font-weight: 600;
 }
 
-/* CREATE CUSTOM ROUTINE */
+.schedule-field-label span {
+  color: rgba(250, 249, 246, .45);
+  font-weight: 400;
+}
 
-.schedule-custom-routine {
+.schedule-time-input,
+.schedule-exercise-search {
+  width: 100%;
+  min-height: 42px;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid rgba(250, 249, 246, .2);
+  border-radius: 10px;
+  outline: none;
+  background: rgba(250, 249, 246, .055);
+  color: var(--ascend-white);
+  font: inherit;
+  font-size: 13px;
+}
+
+.schedule-time-input {
+  margin-bottom: 24px;
+  color-scheme: dark;
+}
+
+.schedule-time-input:focus,
+.schedule-exercise-search:focus {
+  border-color: rgba(250, 249, 246, .65);
+}
+
+.schedule-exercise-heading {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin: 18px auto 0;
-  padding: 10px 12px;
-  border: 1px solid transparent;
-  border-radius: 24px;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.schedule-exercise-heading h3,
+.schedule-selected-exercises > h3 {
+  margin: 0;
+  color: var(--ascend-white);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.schedule-exercise-heading p {
+  margin: 4px 0 0;
+  color: rgba(250, 249, 246, .48);
+  font-size: 11px;
+}
+
+.schedule-exercise-search {
+  margin-bottom: 12px;
+}
+
+.schedule-loading,
+.schedule-error,
+.schedule-empty-exercises {
+  padding: 12px 0;
+  color: rgba(250, 249, 246, .55);
+  font-size: 12px;
+}
+
+.schedule-error {
+  color: #E6A09A;
+}
+
+.schedule-exercise-list {
+  max-height: 260px;
+  overflow-y: auto;
+  border-top: 1px solid rgba(250, 249, 246, .10);
+  border-bottom: 1px solid rgba(250, 249, 246, .10);
+}
+
+.schedule-exercise-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 5px;
+  border: 0;
+  border-bottom: 1px solid rgba(250, 249, 246, .08);
   background: transparent;
   color: var(--ascend-white);
   font: inherit;
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 12px;
+  text-align: left;
   cursor: pointer;
-  opacity: 0.82;
-  transition:
-    opacity 0.2s ease,
-    border-color 0.2s ease,
-    background 0.2s ease;
 }
 
-.schedule-custom-routine:hover {
-  opacity: 1;
+.schedule-exercise-option > span:last-child {
+  flex-shrink: 0;
+  color: rgba(250, 249, 246, .55);
+  font-size: 16px;
 }
 
-.schedule-custom-routine.selected {
-  border-color: rgba(250, 249, 246, 0.45);
-  opacity: 1;
+.schedule-exercise-option.selected {
+  color: #F0B184;
 }
 
-/* SELECTION STATUS */
+.schedule-exercise-option.selected > span:last-child {
+  color: #F0B184;
+}
 
-.schedule-selection-status {
-  min-height: 17px;
-  margin: 10px 0 0;
-  color: rgba(250, 249, 246, 0.45);
+/* SELECTED EXERCISES */
+
+.schedule-selected-exercises {
+  margin-top: 25px;
+}
+
+.schedule-selected-exercise {
+  margin-top: 12px;
+  padding: 13px;
+  border: 1px solid rgba(250, 249, 246, .14);
+  border-radius: 12px;
+  background: rgba(250, 249, 246, .045);
+}
+
+.schedule-selected-exercise-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.schedule-selected-exercise-title strong {
+  color: var(--ascend-white);
   font-size: 12px;
   line-height: 1.4;
+}
+
+.schedule-selected-exercise-title button {
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: rgba(250, 249, 246, .48);
+  font: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.schedule-exercise-settings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.schedule-exercise-settings label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: rgba(250, 249, 246, .52);
+  font-size: 10px;
+}
+
+.schedule-exercise-settings input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 8px 5px;
+  border: 1px solid rgba(250, 249, 246, .18);
+  border-radius: 7px;
+  outline: none;
+  background: rgba(0, 0, 0, .18);
+  color: var(--ascend-white);
+  font: inherit;
+  font-size: 13px;
+}
+
+.schedule-save-button {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 25px;
+  border: 1px solid rgba(250, 249, 246, .35);
+  border-radius: 25px;
+  background: var(--ascend-white);
+  color: var(--ascend-background);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.schedule-save-button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+.schedule-save-note {
+  margin: 10px 0 0;
+  color: rgba(250, 249, 246, .4);
+  font-size: 10px;
   text-align: center;
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 390px) {
-  .schedule-workout-page {
-    padding-top: 8px;
-  }
-
-  .schedule-heading {
-    margin-bottom: 12px;
-  }
-
-  .schedule-heading h1 {
-    font-size: 29px;
-  }
-
-  .schedule-category-layout {
-    grid-template-columns:
-      minmax(0, 1fr)
-      minmax(105px, 1.35fr)
-      minmax(0, 1fr);
-    min-height: 330px;
-    gap: 2px;
-  }
-
-  .schedule-category-column {
-    height: 320px;
-    gap: 5px;
-  }
-
-  .schedule-category-button {
-    max-width: 96px;
-    padding: 8px 2px;
-    font-size: 12px;
-  }
-
-  .schedule-model-container {
-    height: 330px;
-  }
-
-  .schedule-mannequin {
-    width: 158%;
-    height: 116%;
-  }
-
-  .schedule-custom-routine {
-    margin-top: 14px;
-    font-size: 14px;
-  }
-}
-
-@media (max-width: 340px) {
-  .schedule-category-layout {
-    grid-template-columns:
-      minmax(0, 1fr)
-      minmax(96px, 1.25fr)
-      minmax(0, 1fr);
-  }
-
-  .schedule-category-button {
-    font-size: 11px;
-  }
 }
